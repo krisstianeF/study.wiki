@@ -1,6 +1,6 @@
 ## Basics of html and css development
 
-An example folder structure for an HTML and CSS project:
+An example folder structure for an **HTML and CSS project**:
 ```
 .
 ├── assets
@@ -19,6 +19,38 @@ An example folder structure for an HTML and CSS project:
 ├── about.html
 ├── contact.html
 └── README.md
+```
+
+An example folder structure for an **python project**:
+```
+.
+├── assets
+│   ├── data
+│   │   ├── input.csv
+│   │   └── config.json
+│   ├── images
+│   │   ├── logo.png
+│   │   └── plots
+│   │       └── chart.png
+│   └── fonts
+│       └── custom-font.ttf
+├── src
+│   ├── main.py
+│   ├── utils.py
+│   └── modules
+│       ├── __init__.py
+│       └── helpers.py
+├── tests
+│   ├── __init__.py
+│   ├── test_main.py
+│   └── test_utils.py
+├── docs
+│   └── index.md
+├── .gitignore
+├── requirements.txt
+├── setup.py
+├── README.md
+└── main.py
 ```
 
 ## File types
