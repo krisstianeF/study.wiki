@@ -1,18 +1,4 @@
-# Markdown 
-Файлы формата `.md`
-
-- [Markdown](#markdown)
-  - [Table of Contents](#table-of-contents)
-  - [Code](#code)
-  - [Tables](#tables)
-  - [Check lists](#check-lists)
-  - [Alerts](#alerts)
-  - [Spoilers](#spoilers)
-  - [HTML](#html)
-  - [Klickboards](#klickboards)
-  - [Footnotes](#footnotes)
-  - [Enter](#enter)
-  - [Emoji](#emoji)
+Markdown files - файлы формата `.md`
 
 | Basics |  |
 | -- | -- |
@@ -35,6 +21,20 @@
 | `![Python Version](https://img.shields.io/badge/Python-3.12-blue)` | ![Python Version](https://img.shields.io/badge/Python-3.12-blue) |
 | `![License](https://img.shields.io/badge/License-MIT-green)` | ![License](https://img.shields.io/badge/License-MIT-green) |
 | `![Status](https://img.shields.io/badge/Status-Completed-brightgreen)` | ![Status](https://img.shields.io/badge/Status-Completed-brightgreen) |
+
+
+- [Table of Contents](#table-of-contents)
+- [Code](#code)
+- [Tables](#tables)
+- [Check lists](#check-lists)
+- [Alerts](#alerts)
+- [Spoilers](#spoilers)
+- [HTML](#html)
+- [Klickboards](#klickboards)
+- [Footnotes](#footnotes)
+- [Enter](#enter)
+- [Emoji](#emoji)
+
 
 ## Table of Contents
 
