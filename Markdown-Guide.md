@@ -22,6 +22,13 @@ Markdown files - файлы формата `.md`
 | `![License](https://img.shields.io/badge/License-MIT-green)` | ![License](https://img.shields.io/badge/License-MIT-green) |
 | `![Status](https://img.shields.io/badge/Status-Completed-brightgreen)` | ![Status](https://img.shields.io/badge/Status-Completed-brightgreen) |
 
+| Maths |  |
+| -- | -- |
+| `$x^2$` | Inline math $x^2$ |
+| `$$  $$` | Math block |
+
+*Встроенный в VS Code предварительный просмотр с помощью **KaTeX**.*
+
 
 - [Table of Contents](#table-of-contents)
 - [Code](#code)
