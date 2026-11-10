@@ -3,11 +3,15 @@
 *More on [HTML Review](https://www.freecodecamp.org/learn/responsive-web-design-v9/review-html/review-html)*
 
 ## Template
+
 ```html
 <!DOCTYPE html>
 <html lang = "en">
     <head>
-        <meta charset="UTF-8">
+        <meta charset="utf-8"/>
+        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+        <link rel="stylesheet" href="styles.css" />
         <title> ... </title>
     </head>
     <body>
@@ -19,6 +23,22 @@
     </body>
 </html>
 ```
+```html
+<!-- comment -->
+```
+
+
+
+| html file | usage | description | attributes |
+| -- | -- | -- | -- |
+| DOCTYPE | `<!DOCTYPE html>` |  |  |
+| html | `<html></html>` |  |  |
+| head | `<head></head>` |  |  |
+| meta | `<meta >` | page metadata | `charset`, `name`, `content` |
+| title | `<title></title` | page title |  |
+| link | `<link />` |  | `href` `rel` |
+| body | `<body></body>` | user see it |  |
+
 
 | Navigation | usage | description | attributes |
 | -- | -- | -- | -- |
@@ -36,6 +56,8 @@
 | span | `<span> </span>` | generic inline container (no semantics) | `id` `class` |
 | aside | `<aside> </aside>` | side content (sidebar, related links) | `role` `aria-label` |
 | code | `<code></code>` / `<pre> <code></code> </pre>` | code snippet / preformatted block | `class` |
+| details | `<details> <summary> ... </summary> ... <details>` |  |
+
 
 | ARIA roles | `role="ARIA role"` |
 | -- | -- |
@@ -46,12 +68,14 @@
 | Window | `alertdialog`, `dialog` |
 | Abstract | They're only meant to be used internally by the browser, not by developers |
 
+
 | Area attribute | description |
 | -- | -- |
 | `aria-label` | text label for element (when no visible label) |
 | `aria-labelledby` | id of element that labels this one |
 | `aria-hidden` | true/false — hide from screen readers |
 | `aria-describedby` | id of element with extra description |
+
 
 | Text |  |  |
 | -- | -- | -- |
@@ -72,7 +96,8 @@
 | sup | `<sup> </sup>` | superscript i<sup>n</sup> |
 | sub | `<sub> </sub>` | subscript n<sub>i</sub> | 
 
-| a |  |  |
+
+| anchor |  |  |
 | -- | -- | -- |
 | link | `<a href=""> ... </a>` | hyperlink to URL |
 | internal link | `<a href="#"> ... </a>` | link to top of page |
@@ -90,6 +115,7 @@
 | dt (inside dl) | `<dt></dt>` | term |
 | dd (inside dl) | `<dd></dd>` | description of term |
 
+
 | Media |  |  |
 | -- | -- | -- |
 | img | `<img src="" alt="">` | image |
@@ -98,14 +124,13 @@
 | video | `<video controls> </video>` | video player (`controls` shows buttons) |
 | iframe | `<iframe src=""> </iframe>` | inline frame - to embed one web page inside another |
 
+
 | element |  |  |
 | -- | -- | -- |
 | button | `<button> </button>` | button |
 | script | `<script src=""> </script>` | JS code (inline or via `src`) |
-| meta | `<meta >` | page metadata (`charset`, `name`, `content`) |
 | time | `<time datetime="20:00">20:00 </time>` | standard format is `YYYY-MM-DDThh:mm:ss` |
-| -- | -- | -- |
-| - | `<!-- -->` | comment |
+
 
 ## Forms
 
@@ -119,6 +144,7 @@
 | `textarea` | `<textarea id="" name="" rows="" cols=""></textarea>` | `id` `name` `rows` `cols` `placeholder` `required` `disabled` |
 | `button` | `<button type="submit"></button>` | `type` `id` `name` `value` `disabled`; types: `submit`, `reset`, `button` |
 
+
 ### Input types table
 
 | `type="..."` | meaning / usage |
@@ -129,7 +155,6 @@
 | `number` | numeric field with `min`, `max`, `step` |
 | `email` | email field, browser validates format |
 | `range` | `min="0"` `max="100"` `value="30"` |
-
 
 
 <details open> <summary> <b>See Examples</b> </summary>
@@ -203,7 +228,6 @@
   <input type="checkbox" id="reputation" value="reputation" name="choice"> 
   <label for="reputation">Reputation </label>    
 </fieldset>
-
 ---
 
 ```html
@@ -237,7 +261,6 @@
 </details>
 
 
-
 ## Table
 
 | Element | usage | level | attributes |
@@ -250,6 +273,7 @@
 | `tr` | `<tr>…</tr>` | 3 | table row |
 | `th` | `<th>Header</th>` | 4 | header cell `colspan="2"` `rowspan="2"` `scope="col/row"` |
 | `td` | `<td>Cell</td>` | 4 | table cell `colspan="2"` `rowspan="2"` |
+
 
 - **table** - the whole table container; `level` = nesting depth (1 = outermost).
 - **caption** - table title, shown above the table; goes right after `<table>`.
