@@ -26,7 +26,6 @@ selector {
 | `html element` |  |  |
 | `.class-name` |  |  |
 | `#id-name` |  |  |
-| `*` |  | universal selector |
 
 | pseudo-selector/class | selector |  |
 | -- | -- | -- |
