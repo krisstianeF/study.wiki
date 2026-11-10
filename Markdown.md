@@ -27,7 +27,7 @@ Markdown files - файлы формата `.md`
 | `$x^2$` | Inline math $x^2$ |
 | `$$  $$` | Math block |
 
-*Встроенный в VS Code предварительный просмотр с помощью **KaTeX**.*
+*В VS Code предварительный просмотр с помощью **KaTeX**.*
 
 
 - [Table of Contents](#table-of-contents)

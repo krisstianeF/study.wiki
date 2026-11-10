@@ -1,5 +1,8 @@
 ### Guides
-* [[Git Guide]]
-* [[Markdown Guide]]
+* [[Git]]
+* [[Markdown]]
+* [[HTML]]
+* [[CSS]]
+* [[Computer]]
 
 ---
