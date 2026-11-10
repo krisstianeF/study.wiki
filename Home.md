@@ -1,5 +1,6 @@
 Welcome to the study wiki!
 
-Список гайдов:
+### Гайды
 * [[Git Guide]]
 * [[Markdown Guide]]
+* [[Home]]
