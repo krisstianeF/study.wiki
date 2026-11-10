@@ -6,10 +6,10 @@
 | -- | -- |
 | [[Git]] | Git fundamentals |
 | [[Markdown]] | Markdown documentation |
+| [[Computer]] | Основы работы с файлами проектов |
 | [[HTML]] | Front-end |
 | [[Python]] | Python fundamentals |
 | [[CSS]] | Front-end |
-| [[Computer]] | Основы работы с файлами проектов |
 | [[React]] | Front-end
 | [[TypeScript]] | Front-end
 | [[Bash]] | Bash fundamentals 

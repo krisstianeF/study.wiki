@@ -1,7 +1,14 @@
 ### Guides
 * [[Git]]
 * [[Markdown]]
-* [[HTML]]
-* [[CSS]]
 * [[Computer]]
+* [[HTML]]
+* [[Python]]
+* [[CSS]]
+* [[React]]
+* [[TypeScript]]
+* [[Bash]]
+* [[SQL]]
+* [[JavaScript]]
+* [[Node.js]]
 
