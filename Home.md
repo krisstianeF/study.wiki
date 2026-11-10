@@ -4,19 +4,20 @@
 
 | Files | description |
 | -- | -- |
-| [[Git]] | Основы работы с git |
-| [[Markdown]] | Основы написания файлов md |
-| [[HTML]] | Структура страницы, семантические теги, формы, таблицы |
-| [[CSS]] | Селекторы, каскад, блочная модель, Flexbox, Grid |
-| [[JavaScript]] in future | Типы, функции, DOM, события, асинхронность |
+| [[Git]] | Git fundamentals |
+| [[Markdown]] | Markdown documentation |
+| [[HTML]] | Front-end |
+| [[Python]] | Python fundamentals |
+| [[CSS]] | Front-end |
 | [[Computer]] | Основы работы с файлами проектов |
+| [[React]] | Front-end
+| [[TypeScript]] | Front-end
+| [[Bash]] | Bash fundamentals 
+| [[SQL]] | SQL fundamentals 
+| [[JavaScript]] | Back-end |
+| [[Node.js]] | Back-end
 
 *Всё написано кратко: определения - синтаксис - атрибуты/примеры.*
-
-## Планы
-
-- [ ] Добавить новые разделы (Python, React, Node.js, SQL, C++, JavaScript)
-- [ ] Углубить существующие темы
 
 ---
 
