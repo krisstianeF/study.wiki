@@ -3,6 +3,7 @@
 * [[Markdown]]
 * [[Computer]]
 * [[VS-Code]]
+* [[Design]]
 * [[HTML]]
 * [[Python]]
 * [[CSS]]

@@ -1,5 +1,22 @@
 *More on [CSS Review](https://www.freecodecamp.org/learn/responsive-web-design-v9/review-css/review-css)*
 
+
+- [Absolute and relative units](#absolute-and-relative-units)
+- [Selectors](#selectors)
+- [Properties](#properties)
+  - [Borders](#borders)
+  - [Font](#font)
+  - [Alignment](#alignment)
+  - [Margins](#margins)
+  - [Paddings](#paddings)
+  - [Lists](#lists)
+  - [Display \& Layout](#display--layout)
+  - [Flexbox](#flexbox)
+  - [Transitions \& Transforms](#transitions--transforms)
+  - [Interaction \& Effects](#interaction--effects)
+- [Calculating Specificity Values](#calculating-specificity-values)
+
+
 ```html
 <!-- link to stiles.css in html -->
 <link rel="stylesheet" href="styles.css">
@@ -19,7 +36,32 @@ selector {
 > `linear-gradient(to direction, color1, color-stop2, ...);`  
 > `radial-gradient(shape size at position, color1, color2, ...)`
 
-> `px` `hv` `%`
+## Absolute and relative units
+
+> `px` `%`
+> 
+> ---
+> **viewport-relative** 1vh = 1% of the viewport's  
+> - `hv` (viewport height)  
+> - `hw` (viewport width) 
+>   
+> ---
+> **`em`s** good cases in modular components like buttons or cards  
+> - `rem` (relative to the font size of the root element)  `1rem = 20px`
+> - `em` (relative to the font size of the element)
+> ---
+> **Other types of absolute units:**
+> - `in` (inches) unit `= 96px`
+> - `cm` (centimeters) `= 25.2/64 of an inch`
+> - `mm` (millimeters) `= 1/10th of a centimeter`
+> - `q` (quarter-millimeters) `= 1/40th of a centimeter`
+> - `pc` (picas) `= 1/6th of an inch`
+> - `pt` (points) `= 1/72th of an inch`
+> 
+>   
+> `calc(expression)` function
+
+## Selectors
 
 | selector | value | description |
 | -- | -- | -- |
@@ -46,7 +88,9 @@ selector {
 
 ## Properties
 
-> `property: value;`
+```css
+  property: value;
+```
 
 | property | value | description |
 | -- | -- | -- |
@@ -68,6 +112,8 @@ background-attachment | `scroll` (default),  `fixed`
 | max-width | `px` |  |
 | max-height | `px` |  |
 
+### Borders
+
 | property | value | description |
 | -- | -- | -- |
 | border | `px` `solid/dashed/dotted/double` `color` |  |
@@ -79,9 +125,7 @@ background-attachment | `scroll` (default),  `fixed`
 | border-radius | `px` |  |
 | outline | `px` `solid/dashed/dotted/double` `color` | no dimensions |
 
-| property | value | description |
-| -- | -- | -- |
-| box-shadow |  |  |
+### Font
 
 | property | value | description |
 | -- | -- | -- |
@@ -90,11 +134,14 @@ background-attachment | `scroll` (default),  `fixed`
 | font-size | px |  |
 | text-decoration | `underline` `none` |
 
+### Alignment
 
-| property | value | description |
+| align property | value | description |
 | -- | -- | -- |
 | text-align | left/center/right |  |
+align-items | center |  |
 
+### Margins
 
 | Margin | value | description |
 | -- | -- | -- |
@@ -106,6 +153,9 @@ background-attachment | `scroll` (default),  `fixed`
 
 > ***margins** is **outside** - create space between the border of an element and its neighboring elements*
 
+
+### Paddings
+
 | Padding | value | description |
 | -- | -- | -- |
 | padding | `px/auto` | `2 values`: 1st `top bottom`, 2nd `left right` |
@@ -116,16 +166,6 @@ background-attachment | `scroll` (default),  `fixed`
 
 > ***padding** is **inside** - create space between the content of an element and its border*
 
-
-| property | value | description |
-| -- | -- | -- |
-| display | `inline-block` `inline` `block` |  |
-
-|  | value | description |
-| -- | -- | -- |
-| inline-block |  |  |
-
-
 ### Lists
 
 | property | value | description |
@@ -135,6 +175,41 @@ background-attachment | `scroll` (default),  `fixed`
 | list-style-type |square |change bullet in unordered | list| 
 | list-style-position |  |  |
 | list-style-image |  |  |
+
+Here’s a completed and sorted CSS guide for the properties you listed. Missing descriptions are filled in, and related properties are grouped together.
+
+### Display & Layout
+
+| Property | Common values | Description |
+| --- | --- | --- |
+| `display` | `block`, `inline`, `inline-block` | Sets how an element is rendered in the document flow. |
+| `display: block` | — | Element takes full width, starts on a new line; respects width/height/margins. |
+| `display: inline` | — | Element flows within text; width/height and vertical margins have no effect. |
+| `display: inline-block` | — | Flows inline like text but accepts width, height, margins, and padding. |
+
+### Flexbox
+
+| Property | Common values | Description |
+| --- | --- | --- |
+| `flex-direction` | `row`, `column`, `row-reverse`, `column-reverse` | Sets the main axis direction of flex items. |
+| `flex-wrap` | `nowrap`, `wrap`, `wrap-reverse` | Allows flex items to wrap onto multiple lines. |
+| `justify-content` | `flex-start`, `center`, `space-between`, `space-around`, `space-evenly` | Aligns flex items along the main axis. |
+| `gap` | `px`, `rem`, `%` | Sets spacing between flex/grid items (row and column gap). |
+
+### Transitions & Transforms
+
+| Property | Common values | Description |
+| --- | --- | --- |
+| `transition` | `property duration timing-function delay` | Animates changes to CSS properties smoothly. Example: `background 0.3s ease`. |
+| `transform` | `translate()`, `translateY()`, `scale()`, `rotate()` | Moves, scales, or rotates an element without affecting layout. Example: `translateY(-50%)` centers vertically. |
+
+### Interaction & Effects
+
+| Property | Common values | Description |
+| --- | --- | --- |
+| `cursor` | `pointer`, `default`, `text`, `not-allowed` | Changes the mouse cursor when hovering over an element. `pointer` = clickable. |
+| `box-shadow` | `offset-x offset-y blur spread color` | Adds a shadow around an element’s box. Example: `0 4px 8px rgba(0,0,0,0.2)`. |
+
 
 ## Calculating Specificity Values 
 
