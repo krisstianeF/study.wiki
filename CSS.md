@@ -105,8 +105,8 @@ background-attachment | `scroll` (default),  `fixed`
 
 | property | value | description |
 | -- | -- | -- |
-| width | `px/%` |  |
-| height | `px/%` |  |
+| width | `px` |  |
+| height | `px` |  |
 | min-width | `px` |  |
 | min-height | `px` |  |
 | max-width | `px` |  |
@@ -116,14 +116,16 @@ background-attachment | `scroll` (default),  `fixed`
 
 | property | value | description |
 | -- | -- | -- |
-| border | `px` `solid/dashed/dotted/double` `color` |  |
-| border-top |  |  |
-| border-right |  |  |
-| border-bottom |  |  |
-| border-left |  |  |
-| border-color | `color` |  |
-| border-radius | `px` |  |
-| outline | `px` `solid/dashed/dotted/double` `color` | no dimensions |
+| border | `px` `style` `color` |  |
+| border-top | `px` `style` `color` | set border to top |
+| border-right | `px` `style` `color` | set border to right |
+| border-bottom | `px` `style` `color` | set border to bottom |
+| border-left | `px` `style` `color` | set border to left |
+| border-style | `none`, `solid`, `dashed`, `dotted`, `double`, `groove`, `ridge`, `inset`, `outset` |  |
+| border-color | `color` | set border's color |
+| border-radius | `px` | set border's radius |
+| outline | `px` `style` `color` | no dimensions |
+
 
 ### Font
 
