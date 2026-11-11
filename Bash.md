@@ -2,6 +2,8 @@ Bash stands for Bourne Again SHell, and is arguably the most common shell you wi
 
 [review](https://www.freecodecamp.org/learn/relational-databases-v9/review-bash-commands/review-bash-commands)
 
+[Bash Scripting Review](https://www.freecodecamp.org/learn/relational-databases-v9/review-bash-scripting/review-bash-scripting)
+
 ### CLI Shortcuts Reference
 
 | Action | Input | Availability or context |
