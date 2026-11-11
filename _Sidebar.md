@@ -2,6 +2,7 @@
 * [[Git]]
 * [[Markdown]]
 * [[Computer]]
+* [[VS-Code]]
 * [[HTML]]
 * [[Python]]
 * [[CSS]]
