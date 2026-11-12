@@ -296,8 +296,10 @@ Numeric values like:
 | --- | --- | --- |
 | `flex-direction` | `row`, `column`, `row-reverse`, `column-reverse` | Main axis direction |
 | `flex-wrap` | `nowrap`, `wrap`, `wrap-reverse` | Allow items to wrap onto multiple lines. |
-| `justify-content` | `flex-start`, `center`, `space-between`, `space-around`, `space-evenly` | Aligns items along the **main** axis |
+| `flex-flow` | column wrap-reverse | Combining Direction and Wrap |
+| `justify-content` | `flex-start/end`, `center`, `space-between`, `space-around`, `space-evenly` | Aligns items along the **main** axis |
 | `align-items` | `center`, `flex-start`, `flex-end`, `stretch` | Aligns items along the **cross** axis |
+| `align-self` |  |  |
 | `gap` | `px`, `rem`, `%` | Space between flex/grid items |
 
 ### Position
