@@ -239,6 +239,19 @@ p::first-letter { font-size: 2em; }
 | `text-decoration` | `underline`, `none`, `line-through` | Underline/line on text |
 | `line-height` | `px`, `number`, `%` | Line spacing (also used for `li`) |
 
+Common values of `font-weight` are:
+
+`normal` → Regular weight (default)  
+`bold` → Bold text  
+`lighter` → Lighter than the parent element  
+`bolder` → Bolder than the parent element  
+
+Numeric values like:
+`100` (thin)  
+`400` (normal)  
+`700` (bold)  
+`900` (extra bold)  
+
 ### Alignment
 
 | Property | Values | Description |

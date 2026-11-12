@@ -145,7 +145,7 @@
 | `button` | `<button type="submit"></button>` | `type` `id` `name` `value` `disabled`; types: `submit`, `reset`, `button` |
 
 
-### Input types table
+### Input types
 
 | `type="..."` | meaning / usage |
 | -- | -- |
