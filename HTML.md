@@ -2,6 +2,13 @@
 
 *More on [HTML Review](https://www.freecodecamp.org/learn/responsive-web-design-v9/review-html/review-html)*
 
+- [Template](#template)
+- [Forms](#forms)
+  - [Input types](#input-types)
+- [](#)
+- [Table](#table)
+
+
 ## Template
 
 ```html
@@ -155,7 +162,10 @@
 | `number` | numeric field with `min`, `max`, `step` |
 | `email` | email field, browser validates format |
 | `range` | `min="0"` `max="100"` `value="30"` |
-
+| `color` |  |
+| `date` |  |
+| `password` | `pattern="[a-z0-5]{8,}"` |
+| `file` |  |
 
 <details open> <summary> <b>See Examples</b> </summary>
 

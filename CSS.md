@@ -1,7 +1,6 @@
 *More on [CSS Review](https://www.freecodecamp.org/learn/responsive-web-design-v9/review-css/review-css)*
 
 ```html
-<!-- link to stiles.css in index.html -->
 <link rel="stylesheet" href="styles.css">
 ```
 
@@ -31,6 +30,9 @@
   - [Display \& Layout](#display--layout)
   - [Flexbox](#flexbox)
   - [Position](#position)
+  - [Owerflow](#owerflow)
+  - [Boxes](#boxes)
+  - [Filter](#filter)
   - [Transitions \& Transforms](#transitions--transforms)
   - [Interaction \& Effects](#interaction--effects)
   - [Generated Content](#generated-content)
@@ -47,8 +49,8 @@
 > 
 > **viewport-relative**   
 > 1vh = 1% of the viewport's  
-> - `hv` (viewport height)  
-> - `hw` (viewport width)  
+> - `vh` (viewport height)  
+> - `vw` (viewport width)  
 >
 > **`em`s** good cases in modular components like buttons or cards  
 > - `rem` (relative to the font size of the root element)  `1rem = 20px`
@@ -213,7 +215,7 @@ p::first-letter { font-size: 2em; }
 
 | Property | Values | Description |
 | --- | --- | --- |
-| `width` / `height` | `px`, `%`, `vw/vh`, `auto` | Element dimensions |
+| `width` / `height` | `px`, `%`, `vw/vh`, `auto`, `unset` | Element dimensions |
 | `min-width` / `min-height` | `px`, `%` | Minimum dimensions |
 | `max-width` / `max-height` | `px`, `%` | Maximum dimensions |
 
@@ -221,8 +223,8 @@ p::first-letter { font-size: 2em; }
 
 | Property | Values | Description |
 | --- | --- | --- |
-| `border` | `px style color` | Shorthand: width + style + color |
-| `border-top` / `-right` / `-bottom` / `-left` | `px style color` | Sets one side of the border |
+| `border` | `none` `px style color` `px px px px` | Shorthand: width + style + color |
+| `border` <br> `-top` <br> `-right` <br> `-bottom` <br> `-left` | `px style color` | Sets one side of the border |
 | `border-style` | `none`, `solid`, `dashed`, `dotted`, `double`, `groove`, `ridge`, `inset`, `outset` | Line style of the border |
 | `border-color` | `color` | Border color |
 | `border-radius` | `px`, `%` | Rounds corners |
@@ -234,23 +236,11 @@ p::first-letter { font-size: 2em; }
 | --- | --- | --- |
 | `font-family` | `"Arial", sans-serif` | Sets the font |
 | `font-style` | `normal`, `italic`, `oblique` | Text slant style |
-| `font-weight` | `normal`, `bold`, `100–900` | Text thickness |
+| `font-weight` | `normal`, `bold`, `lighter`, `bolder`, `100–900` | Text thickness |
 | `font-size` | `px`, `rem`, `em` | Text size. |
 | `text-decoration` | `underline`, `none`, `line-through` | Underline/line on text |
 | `line-height` | `px`, `number`, `%` | Line spacing (also used for `li`) |
-
-Common values of `font-weight` are:
-
-`normal` → Regular weight (default)  
-`bold` → Bold text  
-`lighter` → Lighter than the parent element  
-`bolder` → Bolder than the parent element  
-
-Numeric values like:
-`100` (thin)  
-`400` (normal)  
-`700` (bold)  
-`900` (extra bold)  
+| `text-transform` | `uppercase`, `lowercase` |  |
 
 ### Alignment
 
@@ -258,6 +248,8 @@ Numeric values like:
 | --- | --- | --- |
 | `text-align` | `left`, `center`, `right`, `justify` | Horizontal alignment of inline content |
 | `align-items` | `center`, `flex-start`, `flex-end`, `stretch` | Aligns flex/grid items on the cross axis |
+| `vertical-align` | `middle` ... |  |
+| `horizontal-align` |  |  |
 
 ### Margins & Paddings
 
@@ -289,6 +281,7 @@ Numeric values like:
 |  | `inline` | Flows with text; width/height and vertical margins ignored |
 |  | `inline-block` | Flows inline but accepts width/height/margins/padding |
 |  | `none` | Hides the element (removed from layout) |
+| `appearance` | `none` | elementsf appearance |
 
 ### Flexbox
 
@@ -314,12 +307,41 @@ Numeric values like:
 | `top` / `right` / `bottom` / `left` | `px`, `%` | Offsets for positioned elements |
 | `z-index` | number | Stacking order (higher = on top) |
 
+### Owerflow
+
+| Property | Values | Description |
+| --- | --- | --- |
+| `overflow-x/y` | `scroll`, `hidden`, `auto` |  |
+
+### Boxes
+
+| Property | Values | Description |
+| --- | --- | --- |
+| `box-sizing` | `content-box` (default) |  |
+|  | `border-box` |  |
+
+### Filter
+
+`filter: function(amount);`  
+You may combine functions
+
+| function | amount |
+| -- | -- |
+| `blur` | `px` (gaussian blur) |
+| `brightness` | `%`|
+| `grayscale` | `%` |
+| `sepia` | `%` |
+| `hue-rotate` | `deg` |
+| `contrast` |  |
+| `invert` |  |
+| `saturate` |  |
+
 ### Transitions & Transforms
 
 | Property | Values | Description |
 | --- | --- | --- |
 | `transition` | `property duration timing delay` | Animates property changes. Example: `background 0.3s ease` |
-| `transform` | `translate()`, `translateY()`, `scale()`, `rotate()` | Moves/scales/rotates without affecting layout. Example: `translateY(-50%)` centers vertically |
+| `transform` | `translate()`, `translateY()`, `scale()`, `rotate()` | Move/scale/rotate: `translate(x, y)` `translateX/Y(-50%)` `rotate(deg)` `scale(x, y)` `skew(deg, deg)` |
 
 ### Interaction & Effects
 
