@@ -11,7 +11,7 @@
 - [Units](#units)
 - [Selectors](#selectors)
   - [Combinators](#combinators)
-- [Pseudo-classes \& Pseudo-elements](#pseudo-classes--pseudo-elements)
+- [Pseudo](#pseudo)
   - [Action / interaction](#action--interaction)
   - [Input / form states](#input--form-states)
   - [Location / links](#location--links)
@@ -22,18 +22,18 @@
 - [Properties](#properties)
   - [Color \& Background](#color--background)
   - [Sizing](#sizing)
+  - [Box Model](#box-model)
   - [Borders](#borders)
+  - [Margins \& Paddings](#margins--paddings)
   - [Font \& Text](#font--text)
   - [Alignment](#alignment)
-  - [Margins \& Paddings](#margins--paddings)
   - [Lists](#lists)
   - [Display \& Layout](#display--layout)
-  - [Flexbox Container](#flexbox-container)
-  - [Items (Order \& cross-axis override)](#items-order--cross-axis-override)
-  - [Image](#image)
+  - [Flexbox](#flexbox)
+  - [Items](#items)
   - [Position](#position)
   - [Owerflow](#owerflow)
-  - [Boxes](#boxes)
+  - [Image](#image)
   - [Filter](#filter)
   - [Transitions \& Transforms](#transitions--transforms)
   - [Interaction \& Effects](#interaction--effects)
@@ -41,8 +41,12 @@
 - [System Fonts](#system-fonts)
   - [Specific fonts](#specific-fonts)
   - [Font families](#font-families)
+- [External Fonts](#external-fonts)
 - [Color formats](#color-formats)
 - [Gradients](#gradients)
+- [AT-Rules](#at-rules)
+  - [@font-face](#font-face)
+  - [@import](#import)
 
 
 ## Units
@@ -54,9 +58,9 @@
 > - `vh` (viewport height)  
 > - `vw` (viewport width)  
 >
-> **`em`s** good cases in modular components like buttons or cards  
-> - `rem` (relative to the font size of the root element)  `1rem = 20px`
-> - `em` (relative to the font size of the element)
+> **`em`s** good cases in modular components like buttons or cards
+> - `rem` (relative to the **root** element’s font size) — `1rem = root font size` (browser default **16px**, not a fixed 20px)
+> - `em` (relative to the font size of the element; for `font-size` itself — relative to the **parent’s** font size)
 >
 > **Other types of absolute units:**
 > - `in` (inches) unit `= 96px`
@@ -102,7 +106,7 @@ Selector can be: `html element`, class `.class-name` and id `#id-name`
 Comma `,` groups selectors: applies the same styles to **several selectors**
 
 
-## Pseudo-classes & Pseudo-elements
+## Pseudo
 
 **Pseudo-class** = selects an element in a certain **state**. Syntax: `selector:pseudo-class`  
 **Pseudo-element** = styles a **part** of an element. Syntax: `selector::pseudo-element`  
@@ -118,6 +122,7 @@ Comma `,` groups selectors: applies the same styles to **several selectors**
 | `:enabled` | form controls | Enabled form controls |
 | `:disabled` | form controls | Disabled form controls |
 | `:target` | any element | Element whose ID matches the URL fragment (`#id`) |
+
 
 ### Input / form states
 
@@ -181,6 +186,8 @@ a:hover { color: red; }
 input:focus { outline: 2px solid blue; }
 p::first-letter { font-size: 2em; }
 ```
+
+
 ## Calculating Specificity Values 
 
 | Specificity Value | `(a, b, c, d)` | 0 or 1 |
@@ -221,37 +228,25 @@ p::first-letter { font-size: 2em; }
 | `min-width` / `min-height` | `px`, `%` | Minimum dimensions |
 | `max-width` / `max-height` | `px`, `%` | Maximum dimensions |
 
+### Box Model
+
+| Property | Values | Description |
+| --- | --- | --- |
+| `box-sizing` | `content-box` (def) | `width`/`height` = content only; padding & border are **added outside** |
+|  | `border-box` | `width`/`height` **include** padding & border (easier sizing) |
+
+![Box model](../study/freeCodeCamp/web-design/css-box-model.png)
+
 ### Borders
 
 | Property | Values | Description |
 | --- | --- | --- |
-| `border` | `none` `px style color` `px px px px` | Shorthand: width + style + color |
-| `border` <br> `-top` <br> `-right` <br> `-bottom` <br> `-left` | `px style color` | Sets one side of the border |
+| `border` | `none` \| `<width> <style> <color>` | Shorthand: width + style + color (does **not** take 4 values) |
+| `border-top` / `-right` / `-bottom` / `-left` | `<width> <style> <color>` | Sets one side of the border |
 | `border-style` | `none`, `solid`, `dashed`, `dotted`, `double`, `groove`, `ridge`, `inset`, `outset` | Line style of the border |
 | `border-color` | `color` | Border color |
-| `border-radius` | `px`, `%` | **1 val**: `all` four corners <br> **2 vals**: 1st for `top-left/bottom-right`, 2nd for `top-right/bottom-left` <br> **3 vals**: `top-left`, `top-right`/`bottom-left`, `bottom-right` <br> **4 vals**: clockwise starting `from top-left` corner |
-| `outline` | `px style color` | Line outside the border; does **not** affect layout (no dimensions) |
-
-### Font & Text
-
-| Property | Values | Description |
-| --- | --- | --- |
-| `font-family` | `"Arial", sans-serif` | Sets the font |
-| `font-style` | `normal`, `italic`, `oblique` | Text slant style |
-| `font-weight` | `normal`, `bold`, `lighter`, `bolder`, `100–900` | Text thickness |
-| `font-size` | `px`, `rem`, `em` | Text size. |
-| `text-decoration` | `underline`, `none`, `line-through` | Underline/line on text |
-| `line-height` | `px`, `number`, `%` | Line spacing (also used for `li`) |
-| `text-transform` | `uppercase`, `lowercase` |  |
-
-### Alignment
-
-| Property | Values | Description |
-| --- | --- | --- |
-| `text-align` | `left`, `center`, `right`, `justify` | Horizontal alignment of inline content |
-| `align-items` | `center`, `flex-start`, `flex-end`, `stretch` | Aligns flex/grid items on the cross axis |
-| `vertical-align` | `middle` ... |  |
-| `horizontal-align` |  |  |
+| `border-radius` | `px`, `%` | **1 val**: `all` four corners <br> **2 vals**: `top-left/bottom-right`, `top-right/bottom-left` <br> **3 vals**: `top-left`, `top-right/bottom-left`, `bottom-right` <br> **4 vals**: clockwise `from top-left` |
+| `outline` | `<width> <style> <color>` | Line outside the border; does **not** affect layout (no dimensions) |
 
 ### Margins & Paddings
 
@@ -264,6 +259,30 @@ p::first-letter { font-size: 2em; }
 | `margin-top` / `-right` / `-bottom` / `-left` | `px`, `auto` | One side margin |
 | `padding` | `px` | Inner spacing (same value rules as `margin`) |
 | `padding-top` / `-right` / `-bottom` / `-left` | `px` | One side padding |
+
+### Font & Text
+
+| Property | Values | Description |
+| --- | --- | --- |
+| `font-family` | `"Arial", sans-serif` | Sets the font |
+| `font-style` | `normal`, `italic`, `oblique` | Text slant style |
+| `font-weight` | `normal`, `bold`, `lighter`, `bolder`, `100–900` | Text thickness |
+| `font-size` | `px`, `rem`, `em` | Text size |
+| `text-decoration` | `underline`, `none`, `line-through` | Underline/line on text |
+| `line-height` | `px`, `number`, `%` | Line spacing (also used for `li`) |
+| `text-transform` | `uppercase`, `lowercase`, `capitalize`, `none` | Changes letter case |
+| `text-shadow` | `x` `y` `blur` `color` | also can add multiple shadows separated by comma |
+
+### Alignment
+
+| Property | Values | Description |
+| --- | --- | --- |
+| `text-align` | `left`, `center`, `right`, `justify` | Horizontal alignment of inline content |
+| `align-items` | `center`, `flex-start`, `flex-end`, `stretch` | Aligns flex/grid items on the cross axis |
+| `vertical-align` | `baseline`, `middle`, `top`, `bottom` | Aligns inline/inline-block elements vertically |
+
+> **Note:** there is **no** `horizontal-align` property in CSS — use `text-align` for inline content, or `justify-content` / `justify-items` / `justify-self` for flex/grid.
+
 
 ### Lists
 
@@ -283,9 +302,9 @@ p::first-letter { font-size: 2em; }
 |  | `inline` | Flows with text; width/height and vertical margins ignored |
 |  | `inline-block` | Flows inline but accepts width/height/margins/padding |
 |  | `none` | Hides the element (removed from layout) |
-| `appearance` | `none` | elementsf appearance |
+| `appearance` | `none`, `auto` | `none` removes default browser styling (common for form controls) |
 
-### Flexbox Container
+### Flexbox
 
 [Flexbox Review](https://www.freecodecamp.org/learn/responsive-web-design-v9/review-css-flexbox/review-css-flexbox)
 
@@ -308,10 +327,12 @@ p::first-letter { font-size: 2em; }
 | Spacing Property | Values | Description |
 | --- | --- | --- |
 | `gap` | `px`, `rem`, `%` | Space between flex items (rows and columns) |
-| `row-gap` |  |  |
-| `column-gap` |  |  |
+| `row-gap` | `px`, `rem`, `%` | Vertical space between rows (wrapped lines) |
+| `column-gap` | `px`, `rem`, `%` | Horizontal space between columns (items on the main axis) |
 
-### Items (Order & cross-axis override)
+### Items 
+
+Order & cross-axis override
 
 | Property | Values | Description |
 | --- | --- | --- |
@@ -326,19 +347,6 @@ p::first-letter { font-size: 2em; }
 | `flex` | `grow` `shrink` `basis` | Shorthand for the three above |
 
 
-### Image
-
-| Property | Values | Description |
-| --- | --- | --- |
-| `object-fit` | `fill` (default), `cover`, `contain`, `none`, `scale-down` | determine how **images** should behave |
-| `object-position` | `center` (default), `top`, `bottom`, `left`, `right`, `px`, `%` | Positions the image inside its box when `object-fit` crops or leaves space. |
-| `aspect-ratio` | `16 / 9`, `1 / 1`, `auto` | Sets a preferred width-to-height ratio for the element (helps avoid distortion). |
-| `image-rendering` | `auto`, `crisp-edges`, `pixelated` | Controls scaling quality; `pixelated` keeps pixel art sharp. |
-| `overflow` | `hidden`, `visible`, `auto`, `scroll` | Clips content outside the box (often needed with `object-fit: cover` inside rounded containers). |
-| `clip-path` | `circle()`, `ellipse()`, `polygon()`, `inset()` | Cuts the element into a shape (e.g., circular avatars). |
-| `border-radius` | `px`, `%` | Rounds the image box corners (e.g., `50%` = circle). |
-
-
 ### Position
 
 | Property | Values | Description |
@@ -351,34 +359,46 @@ p::first-letter { font-size: 2em; }
 | `top` / `right` / `bottom` / `left` | `px`, `%` | Offsets for positioned elements |
 | `z-index` | number | Stacking order (higher = on top) |
 
+
 ### Owerflow
 
 | Property | Values | Description |
 | --- | --- | --- |
-| `overflow-x/y` | `scroll`, `hidden`, `auto` |  |
+| `overflow` / `overflow-x` / `overflow-y` | `visible` (default) | Content spills out of the box |
+|  | `hidden` | Clips overflow; no scrollbar |
+|  | `scroll` | Always shows scrollbar (even if not needed) |
+|  | `auto` | Scrollbar only if needed |
 
-### Boxes
+
+### Image
 
 | Property | Values | Description |
 | --- | --- | --- |
-| `box-sizing` | `content-box` (default) |  |
-|  | `border-box` |  |
+| `object-fit` | `fill` (default), `cover`, `contain`, `none`, `scale-down` | determine how **images** should behave |
+| `object-position` | `center` (default), `top`, `bottom`, `left`, `right`, `px`, `%` | Positions the image inside its box when `object-fit` crops or leaves space. |
+| `aspect-ratio` | `16 / 9`, `1 / 1`, `auto` | Sets a preferred width-to-height ratio for the element (helps avoid distortion). |
+| `image-rendering` | `auto`, `crisp-edges`, `pixelated` | Controls scaling quality; `pixelated` keeps pixel art sharp. |
+| `clip-path` | `circle()`, `ellipse()`, `polygon()`, `inset()` | Cuts the element into a shape (e.g., circular avatars). |
+| `border-radius` | `px`, `%` | Rounds the image box corners (e.g., `50%` = circle). |
+
+*`overflow`: Clips content outside the box (often needed with `object-fit: cover` inside rounded containers).*
+
 
 ### Filter
 
 `filter: function(amount);`  
 You may combine functions
 
-| function | amount |
-| -- | -- |
-| `blur` | `px` (gaussian blur) |
-| `brightness` | `%`|
-| `grayscale` | `%` |
-| `sepia` | `%` |
-| `hue-rotate` | `deg` |
-| `contrast` |  |
-| `invert` |  |
-| `saturate` |  |
+| function | amount | description |
+| --- | --- | --- |
+| `blur` | `px` | Gaussian blur |
+| `brightness` | `%` | Increase / decrease brightness |
+| `grayscale` | `%` | Convert to grayscale |
+| `sepia` | `%` | Sepia tone |
+| `hue-rotate` | `deg` | Rotate hue |
+| `contrast` | `%` | Increase / decrease contrast |
+| `invert` | `%` | Invert colors |
+| `saturate` | `%` | Increase / decrease saturation |
 
 ### Transitions & Transforms
 
@@ -387,6 +407,7 @@ You may combine functions
 | `transition` | `property duration timing delay` | Animates property changes. Example: `background 0.3s ease` |
 | `transform` | `translate()`, `translateY()`, `scale()`, `rotate()` | Move/scale/rotate: `translate(x, y)` `translateX/Y(-50%)` `rotate(deg)` `scale(x, y)` `skew(deg, deg)` |
 
+
 ### Interaction & Effects
 
 | Property | Values | Description |
@@ -394,6 +415,7 @@ You may combine functions
 | `cursor` | `pointer`, `default`, `text`, `not-allowed` | Mouse cursor style. `pointer` = clickable |
 | `box-shadow` | `x y blur spread color` | Shadow around the element’s box <br> Example: `box-shadow: 0 4px 8px gray` |
 | `opacity` | `0-1` | Transparency of the element |
+
 
 ### Generated Content
 
@@ -410,9 +432,8 @@ You may combine functions
 }
 ```
 
-## System Fonts
 
-`font-family: Arial, Helvetica, sans-serif;`
+## System Fonts
 
 ### Specific fonts
 
@@ -467,6 +488,28 @@ font-family: Consolas, Menlo, Monaco, "Courier New", monospace;
 
 </details>
 
+## External Fonts
+
+**Using `link` element**
+```html
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Roboto:ital,wght@0,100;0,300;0,400;0,500;0,700;0,900;1,100;1,300;1,400;1,500;1,700;1,900&display=swap" rel="stylesheet">
+```
+```css
+.roboto-thin {
+  font-family: "Roboto", sans-serif;
+  font-weight: 100;
+  font-style: normal;
+}
+```
+
+**Using `@import`**
+```css
+@import url('https://fonts.googleapis.com/css2?family=Roboto:ital,wght@0,100;0,300;0,400;0,500;0,700;0,900;1,100;1,300;1,400;1,500;1,700;1,900&display=swap');
+```
+
+
 ## Color formats
 
 | Format | Example | Description |
@@ -491,3 +534,27 @@ Usage in `background` or `background-image` - **not** in `background-color`
 | `repeating-linear-gradient()` | same as linear, but repeats | Repeating linear stripes |
 | `repeating-radial-gradient()` | same as radial, but repeats | Repeating radial rings |
 | `repeating-conic-gradient()` | same as conic, but repeats | Repeating conic sectors |
+
+## AT-Rules
+
+Statements that provide instructions to the browser
+
+### @font-face
+
+```css
+@font-face { 
+  /* Descriptors */ 
+}
+```
+
+| descriptor | usage |
+|--|--|
+| `font-family` | `font-family: "MyCustomFont";` |
+| `src` | `src: url("path/to/font") format() tech(color-COLRv1);`<br> format: `collection`, `embedded-opentype`, `opentype`, `svg`, `truetype`, `woff`, `woff2` <br> tech (of the font resource): `tech(color-COLRv1)` |
+|  |  |
+
+### @import
+
+```css
+@import url()
+```
