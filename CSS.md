@@ -230,12 +230,14 @@ p::first-letter { font-size: 2em; }
 
 ### Box Model
 
+![Box model](../study/freeCodeCamp/web-design/assets/css-box-model.png)
+
+
 | Property | Values | Description |
 | --- | --- | --- |
 | `box-sizing` | `content-box` (def) | `width`/`height` = content only; padding & border are **added outside** |
 |  | `border-box` | `width`/`height` **include** padding & border (easier sizing) |
 
-![Box model](../study/freeCodeCamp/web-design/css-box-model.png)
 
 ### Borders
 
