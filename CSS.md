@@ -28,7 +28,9 @@
   - [Margins \& Paddings](#margins--paddings)
   - [Lists](#lists)
   - [Display \& Layout](#display--layout)
-  - [Flexbox](#flexbox)
+  - [Flexbox Container](#flexbox-container)
+  - [Items (Order \& cross-axis override)](#items-order--cross-axis-override)
+  - [Image](#image)
   - [Position](#position)
   - [Owerflow](#owerflow)
   - [Boxes](#boxes)
@@ -227,7 +229,7 @@ p::first-letter { font-size: 2em; }
 | `border` <br> `-top` <br> `-right` <br> `-bottom` <br> `-left` | `px style color` | Sets one side of the border |
 | `border-style` | `none`, `solid`, `dashed`, `dotted`, `double`, `groove`, `ridge`, `inset`, `outset` | Line style of the border |
 | `border-color` | `color` | Border color |
-| `border-radius` | `px`, `%` | Rounds corners |
+| `border-radius` | `px`, `%` | **1 val**: `all` four corners <br> **2 vals**: 1st for `top-left/bottom-right`, 2nd for `top-right/bottom-left` <br> **3 vals**: `top-left`, `top-right`/`bottom-left`, `bottom-right` <br> **4 vals**: clockwise starting `from top-left` corner |
 | `outline` | `px style color` | Line outside the border; does **not** affect layout (no dimensions) |
 
 ### Font & Text
@@ -283,17 +285,59 @@ p::first-letter { font-size: 2em; }
 |  | `none` | Hides the element (removed from layout) |
 | `appearance` | `none` | elementsf appearance |
 
-### Flexbox
+### Flexbox Container
+
+[Flexbox Review](https://www.freecodecamp.org/learn/responsive-web-design-v9/review-css-flexbox/review-css-flexbox)
+
+`display: flex`  
+`display: inline-flex;`
 
 | Property | Values | Description |
 | --- | --- | --- |
-| `flex-direction` | `row`, `column`, `row-reverse`, `column-reverse` | Main axis direction |
-| `flex-wrap` | `nowrap`, `wrap`, `wrap-reverse` | Allow items to wrap onto multiple lines. |
-| `flex-flow` | column wrap-reverse | Combining Direction and Wrap |
+| `flex-direction` | `row` (def), `column`, `row-reverse`, `column-reverse` | Main axis direction ((row = horizontal, column = vertical)) |
+| `flex-wrap` | `nowrap` (def), `wrap`, `wrap-reverse` | Allow items to wrap onto multiple lines. |
+| `flex-flow` | `<direction> <wrap>` | Shorthand for `flex-direction` + `flex-wrap` above |
+
+| Alignment Property | Values | Description |
+| --- | --- | --- |
 | `justify-content` | `flex-start/end`, `center`, `space-between`, `space-around`, `space-evenly` | Aligns items along the **main** axis |
-| `align-items` | `center`, `flex-start`, `flex-end`, `stretch` | Aligns items along the **cross** axis |
-| `align-self` |  |  |
-| `gap` | `px`, `rem`, `%` | Space between flex/grid items |
+| `align-items` | `stretch` (def), `center`, `flex-start`, `flex-end`, `baseline` | Aligns items along the **cross** axis |
+| `align-content` | `stretch`, `flex-start`, `flex-end`, `center`, `space-between`, `space-around` | Aligns **wrapped lines** along the cross axis (only when there are multiple lines). |
+| `place-content` | `<align-content> <justify-content>` | Shorthand for both |
+
+| Spacing Property | Values | Description |
+| --- | --- | --- |
+| `gap` | `px`, `rem`, `%` | Space between flex items (rows and columns) |
+| `row-gap` |  |  |
+| `column-gap` |  |  |
+
+### Items (Order & cross-axis override)
+
+| Property | Values | Description |
+| --- | --- | --- |
+| `order` | integer (default `0`) | Changes visual order of items; lower = earlier. |
+| `align-self` | `auto`, `flex-start`, `flex-end`, `center`, `stretch`, `baseline` | Overrides `align-items` for **one item** on the cross axis. |
+
+| Sizing Property | Values | Description |
+| --- | --- | --- |
+| `flex-grow` | number (default `0`) | How much an item **grows** to fill free space. |
+| `flex-shrink` | number (default `1`) | How much an item **shrinks** when there isn’t enough space. |
+| `flex-basis` | `auto` (default), `px`, `%`, `content` | Initial **base size** of the item before grow/shrink. |
+| `flex` | `grow` `shrink` `basis` | Shorthand for the three above |
+
+
+### Image
+
+| Property | Values | Description |
+| --- | --- | --- |
+| `object-fit` | `fill` (default), `cover`, `contain`, `none`, `scale-down` | determine how **images** should behave |
+| `object-position` | `center` (default), `top`, `bottom`, `left`, `right`, `px`, `%` | Positions the image inside its box when `object-fit` crops or leaves space. |
+| `aspect-ratio` | `16 / 9`, `1 / 1`, `auto` | Sets a preferred width-to-height ratio for the element (helps avoid distortion). |
+| `image-rendering` | `auto`, `crisp-edges`, `pixelated` | Controls scaling quality; `pixelated` keeps pixel art sharp. |
+| `overflow` | `hidden`, `visible`, `auto`, `scroll` | Clips content outside the box (often needed with `object-fit: cover` inside rounded containers). |
+| `clip-path` | `circle()`, `ellipse()`, `polygon()`, `inset()` | Cuts the element into a shape (e.g., circular avatars). |
+| `border-radius` | `px`, `%` | Rounds the image box corners (e.g., `50%` = circle). |
+
 
 ### Position
 
