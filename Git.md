@@ -23,3 +23,8 @@ git push -u origin main
 ```
 git pull
 ```
+
+#### Path (in wiki) to image (in project)
+```md
+![alt](https://raw.githubusercontent.com/krisstianef/<project>/<branch>/path/to/image.png)
+```

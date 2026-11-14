@@ -29,20 +29,21 @@
   - [Alignment](#alignment)
   - [Lists](#lists)
   - [Display \& Layout](#display--layout)
-  - [Flexbox](#flexbox)
-  - [Items](#items)
   - [Position](#position)
   - [Owerflow](#owerflow)
+  - [Flexbox](#flexbox)
+  - [Items](#items)
   - [Image](#image)
   - [Filter](#filter)
   - [Transitions \& Transforms](#transitions--transforms)
   - [Interaction \& Effects](#interaction--effects)
   - [Generated Content](#generated-content)
-- [System Fonts](#system-fonts)
+- [Typography](#typography)
+  - [System Fonts](#system-fonts)
   - [Specific fonts](#specific-fonts)
   - [Font families](#font-families)
-- [External Fonts](#external-fonts)
-- [Color formats](#color-formats)
+  - [External Fonts](#external-fonts)
+- [Color](#color)
 - [Gradients](#gradients)
 - [AT-Rules](#at-rules)
   - [@font-face](#font-face)
@@ -230,6 +231,8 @@ p::first-letter { font-size: 2em; }
 
 ### Box Model
 
+![Box model in CSS](https://raw.githubusercontent.com/krisstianef/study/main/freeCodeCamp/web-design/assets/css-box-model.png)
+
 | Property | Values | Description |
 | --- | --- | --- |
 | `box-sizing` | `content-box` (def) | `width`/`height` = content only; padding & border are **added outside** |
@@ -273,7 +276,7 @@ p::first-letter { font-size: 2em; }
 | `text-shadow` | `x` `y` `blur` `color` | also can add multiple shadows separated by comma |
 | `letter-spacing` | `px` |  |
 | `text-indent` | `px` | sets the indentation of the first line of text in a block element |
-
+| `white-space` | `normal` (def), `nowrap`, `pre`, `pre-wrap`, `pre-line`, `break-spaces` | How whitespace and line breaks are handled; |
 
 ### Alignment
 
@@ -305,6 +308,32 @@ p::first-letter { font-size: 2em; }
 |  | `inline-block` | Flows inline but accepts width/height/margins/padding |
 |  | `none` | Hides the element (removed from layout) |
 | `appearance` | `none`, `auto` | `none` removes default browser styling (common for form controls) |
+| `visibility` | `hidden` |  |
+| `clip` | `rect(top, right, bottom, left)`, `auto` | Clips an absolutely positioned element; deprecated — prefer clip-path. Classic clip: rect(0,0,0,0) is part of the visually-hidden pattern |
+
+
+### Position
+
+| Property | Values | Description |
+| --- | --- | --- |
+| `position` | `static` (default), `relative`, `absolute`, `fixed`, `sticky` | Positioning scheme |
+|  | `relative` | Offset from its normal position; stays in flow |
+|  | `absolute` | Positioned relative to nearest positioned ancestor; removed from flow |
+|  | `fixed` | Positioned relative to viewport; stays on scroll |
+|  | `sticky` | Toggles between `relative` and `fixed` based on scroll |
+| `top` / `right` / `bottom` / `left` | `px`, `%` | Offsets for positioned elements |
+| `z-index` | number | Stacking order (higher = on top) |
+
+
+### Owerflow
+
+| Property | Values | Description |
+| --- | --- | --- |
+| `overflow` / `overflow-x` / `overflow-y` | `visible` (default) | Content spills out of the box |
+|  | `hidden` | Clips overflow; no scrollbar |
+|  | `scroll` | Always shows scrollbar (even if not needed) |
+|  | `auto` | Scrollbar only if needed |
+
 
 ### Flexbox
 
@@ -347,29 +376,6 @@ Order & cross-axis override
 | `flex-shrink` | number (default `1`) | How much an item **shrinks** when there isn’t enough space. |
 | `flex-basis` | `auto` (default), `px`, `%`, `content` | Initial **base size** of the item before grow/shrink. |
 | `flex` | `grow` `shrink` `basis` | Shorthand for the three above |
-
-
-### Position
-
-| Property | Values | Description |
-| --- | --- | --- |
-| `position` | `static` (default), `relative`, `absolute`, `fixed`, `sticky` | Positioning scheme |
-|  | `relative` | Offset from its normal position; stays in flow |
-|  | `absolute` | Positioned relative to nearest positioned ancestor; removed from flow |
-|  | `fixed` | Positioned relative to viewport; stays on scroll |
-|  | `sticky` | Toggles between `relative` and `fixed` based on scroll |
-| `top` / `right` / `bottom` / `left` | `px`, `%` | Offsets for positioned elements |
-| `z-index` | number | Stacking order (higher = on top) |
-
-
-### Owerflow
-
-| Property | Values | Description |
-| --- | --- | --- |
-| `overflow` / `overflow-x` / `overflow-y` | `visible` (default) | Content spills out of the box |
-|  | `hidden` | Clips overflow; no scrollbar |
-|  | `scroll` | Always shows scrollbar (even if not needed) |
-|  | `auto` | Scrollbar only if needed |
 
 
 ### Image
@@ -435,7 +441,25 @@ You may combine functions
 ```
 
 
-## System Fonts
+## Typography
+
+`Serif` typeface — classical style with small lines at the end of characters
+`Sans Serif` typeface — modern look, without the small lines at the end of characters
+
+|  |  |  |
+|--|--|--|
+| ![alt](https://raw.githubusercontent.com/krisstianef/study/main/freeCodeCamp/web-design/assets/image.png) | ![alt](https://raw.githubusercontent.com/krisstianef/study/main/freeCodeCamp/web-design/assets/image-1.png) | ![alt](https://raw.githubusercontent.com/krisstianef/study/main/freeCodeCamp/web-design/assets/image-2.png) |
+
+|  |  |
+|--|--|
+| ![exaltample](https://raw.githubusercontent.com/krisstianef/study/main/freeCodeCamp/web-design/assets/image-3.png) | ![alt](https://raw.githubusercontent.com/krisstianef/study/main/freeCodeCamp/web-design/assets/image-4.png) |
+
+| Kerning | Tracking | Leading |
+|--|--|--|
+| ![kerning](https://raw.githubusercontent.com/krisstianef/study/main/freeCodeCamp/web-design/assets/image-5.png) | ![tracking](https://raw.githubusercontent.com/krisstianef/study/main/freeCodeCamp/web-design/assets/image-7.png) | ![leading](https://raw.githubusercontent.com/krisstianef/study/main/freeCodeCamp/web-design/assets/image-6.png) |
+
+
+### System Fonts
 
 ### Specific fonts
 
@@ -490,7 +514,7 @@ font-family: Consolas, Menlo, Monaco, "Courier New", monospace;
 
 </details>
 
-## External Fonts
+### External Fonts
 
 **Using `link` element**
 ```html
@@ -512,7 +536,7 @@ font-family: Consolas, Menlo, Monaco, "Courier New", monospace;
 ```
 
 
-## Color formats
+## Color
 
 | Format | Example | Description |
 | --- | --- | --- |
