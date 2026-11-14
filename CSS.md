@@ -40,6 +40,7 @@
   - [Image](#image)
   - [Filter](#filter)
   - [Transitions \& Transforms](#transitions--transforms)
+  - [Animation](#animation)
   - [Interaction \& Effects](#interaction--effects)
   - [Generated Content](#generated-content)
 - [Custom Properties](#custom-properties)
@@ -58,6 +59,7 @@
     - [Media Features](#media-features)
     - [Media Breakpoints](#media-breakpoints)
   - [@property](#property)
+  - [@keyframes](#keyframes)
 
 
 ## Units
@@ -94,7 +96,12 @@
 > *Conversion:* `1turn = 360deg = 400grad = 2π rad`  
 > *Short rule:* use `deg` normally; use `turn` for simple fractions like `0.25turn`.
 >
-> **Fractional unit:** `fr`
+> **Fractional unit**: `fr`
+> 
+> **Time**
+> Miliseconds: `ms`
+> Seconds: `s`
+
 
 ## Functions
 
@@ -513,7 +520,24 @@ You may combine functions
 | Property | Values | Description |
 | --- | --- | --- |
 | `transition` | `property duration timing delay` | Animates property changes. Example: `background 0.3s ease` |
-| `transform` | `translate()`, `translateY()`, `scale()`, `rotate()` | Move/scale/rotate: `translate(x, y)` `translateX/Y(-50%)` `rotate(deg)` `scale(x, y)` `skew(deg, deg)` |
+| `transform` | `translate()`, `translateY()`, `translateY()`, `scale()`, `rotate()` | Move/scale/rotate: `translate(x, y)` `translateX/Y(-50%)` `rotate(deg)` `scale(x, y)` `skew(deg, deg)` |
+
+
+### Animation
+
+[Animations Review](https://www.freecodecamp.org/learn/responsive-web-design-v9/review-css-animations/review-css-animations)
+
+| Property | Values | Description |
+| --- | --- | --- |
+| `animation` | shorthand | Sets all animation properties at once (`name duration timing delay iteration-count direction fill-mode play-state`) |
+| `animation-name` | custom name, `none` | Specifies the [@keyframes](#keyframes) rule to use |
+| `animation-duration` | `s`, `ms` | Sets how long the animation should take to complete |
+| `animation-timing-function` | `ease` (def), `linear`, `ease-in`, `ease-out`, `ease-in-out`, `cubic-bezier()`, `steps()` | Defines how the animation progresses over time |
+| `animation-delay` | `s`, `ms`, negative values allowed | Specifies a delay before the animation starts |
+| `animation-iteration-count` | number (def `1`), `infinite` | Sets how many times the animation should repeat |
+| `animation-direction` | `normal` (def), `reverse`, `alternate`, `alternate-reverse` | Determines whether the animation plays forwards, backwards, or alternates |
+| `animation-fill-mode` | `none` (def), `forwards`, `backwards`, `both` | Specifies how the element is styled before and after the animation |
+| `animation-play-state` | `running` (def), `paused` | Allows you to pause and resume the animation |
 
 
 ### Interaction & Effects
@@ -714,6 +738,7 @@ Statements that provide instructions to the browser
 }
 ```
 
+
 #### Mediatypes
 
 | Type | Description |
@@ -721,6 +746,7 @@ Statements that provide instructions to the browser
 | `all` | Suitable for all devices. Default if no media type is specified. |
 | `print` | Intended for paged material and documents viewed in print preview mode. |
 | `screen` | Intended primarily for screens. |
+
 
 #### Media Features
 
@@ -744,6 +770,16 @@ Statements that provide instructions to the browser
 - `not` and `only` negate a query  
 - `only` isolate a query  
 
+```css
+@media (prefers-reduced-motion: reduce) {
+  * {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+```
 
 #### Media Breakpoints
 
@@ -783,3 +819,18 @@ Some other common examples for breakpoints:
 - `<type>`: `<color>`, `<length>`, `<number>`, `<percentage>`, `angle` or more complex types
 - `inherits` specifies whether the property should inherit its value from its parent element
 - `initial-value` sets the default value of the property
+
+
+### @keyframes
+
+```css
+@keyframes animation-name {
+  0% {
+    property: value;
+  }
+  100% {
+    property: value;
+  }
+}
+```
+
