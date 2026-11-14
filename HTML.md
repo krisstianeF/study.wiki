@@ -3,9 +3,17 @@
 *More on [HTML Review](https://www.freecodecamp.org/learn/responsive-web-design-v9/review-html/review-html)*
 
 - [Template](#template)
+- [HTML file](#html-file)
+- [Navigation](#navigation)
+- [ARIA roles](#aria-roles)
+- [Area attribute](#area-attribute)
+- [Text](#text)
+- [Anchor](#anchor)
+- [List](#list)
+- [Media](#media)
+- [Element](#element)
 - [Forms](#forms)
-  - [Input types](#input-types)
-- [](#)
+- [Input types](#input-types)
 - [Table](#table)
 
 
@@ -35,6 +43,7 @@
 ```
 
 
+## HTML file
 
 | html file | usage | description | attributes |
 | -- | -- | -- | -- |
@@ -46,6 +55,8 @@
 | link | `<link />` |  | `href` `rel` |
 | body | `<body></body>` | user see it |  |
 
+
+## Navigation
 
 | Navigation | usage | description | attributes |
 | -- | -- | -- | -- |
@@ -59,12 +70,14 @@
 | figure | `<figure></figure>` | to contain illustrations and diagrams | `role` |
 | figcaption | `<figcaption></figcaption>` | caption for figure | - |
 | fieldset | `<fieldset> </fieldset>` | group of related form controls | `disabled` `name` |
-| address | `<address> </address>` | address | - |
-| span | `<span> </span>` | generic inline container (no semantics) | `id` `class` |
+| address | `<address> </address>` | container for address | - |
+| span | `<span> </span>` | generic inline container (no semantics) used to group and apply styling or functionality to a part of text or other inline elements | `id` `class` |
 | aside | `<aside> </aside>` | side content (sidebar, related links) | `role` `aria-label` |
 | code | `<code></code>` / `<pre> <code></code> </pre>` | code snippet / preformatted block | `class` |
 | details | `<details> <summary> ... </summary> ... <details>` |  |
 
+
+## ARIA roles
 
 | ARIA roles | `role="ARIA role"` |
 | -- | -- |
@@ -76,6 +89,8 @@
 | Abstract | They're only meant to be used internally by the browser, not by developers |
 
 
+## Area attribute
+
 | Area attribute | description |
 | -- | -- |
 | `aria-label` | text label for element (when no visible label) |
@@ -83,6 +98,8 @@
 | `aria-hidden` | true/false — hide from screen readers |
 | `aria-describedby` | id of element with extra description |
 
+
+## Text
 
 | Text |  |  |
 | -- | -- | -- |
@@ -104,6 +121,8 @@
 | sub | `<sub> </sub>` | subscript n<sub>i</sub> | 
 
 
+## Anchor
+
 | anchor |  |  |
 | -- | -- | -- |
 | link | `<a href=""> ... </a>` | hyperlink to URL |
@@ -112,6 +131,8 @@
 | tel | `href="tel:2345678912"` | phone number |
 | mailto | `href="mailto:e@mail.com"` | email |
 
+
+## List
 
 | List |  |  |
 | -- | -- | -- |
@@ -123,6 +144,8 @@
 | dd (inside dl) | `<dd></dd>` | description of term |
 
 
+## Media
+
 | Media |  |  |
 | -- | -- | -- |
 | img | `<img src="" alt="">` | image |
@@ -131,6 +154,8 @@
 | video | `<video controls> </video>` | video player (`controls` shows buttons) |
 | iframe | `<iframe src=""> </iframe>` | inline frame - to embed one web page inside another |
 
+
+## Element
 
 | element |  |  |
 | -- | -- | -- |
@@ -152,7 +177,7 @@
 | `button` | `<button type="submit"></button>` | `type` `id` `name` `value` `disabled`; types: `submit`, `reset`, `button` |
 
 
-### Input types
+## Input types
 
 | `type="..."` | meaning / usage |
 | -- | -- |
@@ -166,109 +191,6 @@
 | `date` |  |
 | `password` | `pattern="[a-z0-5]{8,}"` |
 | `file` |  |
-
-<details open> <summary> <b>See Examples</b> </summary>
-
-```html
-<form action="" method="">
-  <label for="email"> Email Address: </label>
-  <input type="email" id="email" placeholder="example@email.com" />
-  <button>Ok</button>
-</form>
-```
-
-<form action="" method="">
-  <label for="email"> Email Address: </label>
-  <input type="email" id="email" placeholder="example@email.com" />
-  <button>Ok</button>
-</form>
-
----
-
-```html
-<fieldset>
-  <legend>Was this your first time at our hotel?</legend>
-  <input id="yes-option" type="radio" name="hotel-stay" value="yes" />
-  <label for="yes-option">Yes</label>
-  <input id="no-option" type="radio" name="hotel-stay" value="no" />
-  <label for="no-option">No</label>
-</fieldset>
-```
-
-<fieldset>
-  <legend>Was this your first time at our hotel?</legend>
-  <input id="yes-option" type="radio" name="hotel-stay" value="yes" />
-  <label for="yes-option">Yes</label>
-  <input id="no-option" type="radio" name="hotel-stay" value="no" />
-  <label for="no-option">No</label>
-</fieldset>
-
----
-
-```html
-<fieldset>
-  <legend>Why did you choose to stay at our hotel? (Check all that apply)</legend>
-
-  <input type="checkbox" id="ads" name="choice" value="ads" />
-  <label for="ads">Social Media Ads</label>
-
-  <input type="checkbox" id="recommendation" name="choice" value="recommendation"/>
-  <label for="recommendation">Personal Recommendation</label>
-  
-  <input type="checkbox" id="location" value="location" name="choice"> 
-  <label for="location">Location </label>       
-
-  <input type="checkbox" id="reputation" value="reputation" name="choice"> 
-  <label for="reputation">Reputation </label>    
-</fieldset>
-```
-
-<fieldset>
-  <legend>Why did you choose to stay at our hotel? (Check all that apply)</legend>
-
-  <input type="checkbox" id="ads" name="choice" value="ads" />
-  <label for="ads">Social Media Ads</label>
-
-  <input type="checkbox" id="recommendation" name="choice" value="recommendation"/>
-  <label for="recommendation">Personal Recommendation</label>
-  
-  <input type="checkbox" id="location" value="location" name="choice"> 
-  <label for="location">Location </label>       
-
-  <input type="checkbox" id="reputation" value="reputation" name="choice"> 
-  <label for="reputation">Reputation </label>    
-</fieldset>
----
-
-```html
-<fieldset>
-  <legend>Ratings</legend>
-  <label for="service">How was the service?</label>
-
-  <select name="service" id="service">
-    <option value="poor">Poor</option>
-    <option value="satisfactory">Satisfactory</option>
-    <option value="good">Good</option>
-    <option value="very-good">Very Good</option>
-    <option selected value="excellent">Excellent</option>
-  </select>
-</fieldset>
-```
-
-<fieldset>
-  <legend>Ratings</legend>
-  <label for="service">How was the service?</label>
-
-  <select name="service" id="service">
-    <option value="poor">Poor</option>
-    <option value="satisfactory">Satisfactory</option>
-    <option value="good">Good</option>
-    <option value="very-good">Very Good</option>
-    <option selected value="excellent">Excellent</option>
-  </select>
-</fieldset>
-
-</details>
 
 
 ## Table

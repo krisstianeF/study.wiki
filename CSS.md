@@ -230,9 +230,6 @@ p::first-letter { font-size: 2em; }
 
 ### Box Model
 
-![Box model](../study/freeCodeCamp/web-design/assets/css-box-model.png)
-
-
 | Property | Values | Description |
 | --- | --- | --- |
 | `box-sizing` | `content-box` (def) | `width`/`height` = content only; padding & border are **added outside** |
@@ -274,6 +271,9 @@ p::first-letter { font-size: 2em; }
 | `line-height` | `px`, `number`, `%` | Line spacing (also used for `li`) |
 | `text-transform` | `uppercase`, `lowercase`, `capitalize`, `none` | Changes letter case |
 | `text-shadow` | `x` `y` `blur` `color` | also can add multiple shadows separated by comma |
+| `letter-spacing` | `px` |  |
+| `text-indent` | `px` | sets the indentation of the first line of text in a block element |
+
 
 ### Alignment
 
@@ -341,7 +341,7 @@ Order & cross-axis override
 | `order` | integer (default `0`) | Changes visual order of items; lower = earlier. |
 | `align-self` | `auto`, `flex-start`, `flex-end`, `center`, `stretch`, `baseline` | Overrides `align-items` for **one item** on the cross axis. |
 
-| Sizing Property | Values | Description |
+| Property | Values | Description |
 | --- | --- | --- |
 | `flex-grow` | number (default `0`) | How much an item **grows** to fill free space. |
 | `flex-shrink` | number (default `1`) | How much an item **shrinks** when there isn’t enough space. |
@@ -536,6 +536,7 @@ Usage in `background` or `background-image` - **not** in `background-color`
 | `repeating-linear-gradient()` | same as linear, but repeats | Repeating linear stripes |
 | `repeating-radial-gradient()` | same as radial, but repeats | Repeating radial rings |
 | `repeating-conic-gradient()` | same as conic, but repeats | Repeating conic sectors |
+
 
 ## AT-Rules
 
