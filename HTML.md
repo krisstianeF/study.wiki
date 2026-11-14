@@ -25,6 +25,7 @@
     <head>
         <meta charset="utf-8"/>
         <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+        <meta name="description" content="content-text"/>
 
         <link rel="stylesheet" href="styles.css" />
         <title> ... </title>
@@ -142,6 +143,14 @@
 | dl | `<dl></dl>` | Description List |
 | dt (inside dl) | `<dt></dt>` | term |
 | dd (inside dl) | `<dd></dd>` | description of term |
+
+`type` for `ol` (ordered list) element to control the numbering format:
+
+`1` for numerical lists (1, 2, 3, ...),  
+`A` for uppercase alphabetical lists (A, B, C, ...),  
+`a` for lowercase alphabetical lists (a, b, c, ...),  
+`I` for uppercase Roman numerals (I, II, III, ...),  
+`i` for lowercase Roman numerals (i, ii, iii, ...).
 
 
 ## Media

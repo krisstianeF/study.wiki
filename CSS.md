@@ -11,6 +11,7 @@
 - [Units](#units)
 - [Selectors](#selectors)
   - [Combinators](#combinators)
+  - [Attribute Selectors](#attribute-selectors)
 - [Pseudo](#pseudo)
   - [Action / interaction](#action--interaction)
   - [Input / form states](#input--form-states)
@@ -20,6 +21,7 @@
   - [Pseudo-elements](#pseudo-elements)
 - [Calculating Specificity Values](#calculating-specificity-values)
 - [Properties](#properties)
+  - [Window](#window)
   - [Color \& Background](#color--background)
   - [Sizing](#sizing)
   - [Box Model](#box-model)
@@ -29,7 +31,7 @@
   - [Alignment](#alignment)
   - [Lists](#lists)
   - [Display \& Layout](#display--layout)
-  - [Position](#position)
+  - [Position \& Float](#position--float)
   - [Owerflow](#owerflow)
   - [Flexbox](#flexbox)
   - [Items](#items)
@@ -48,6 +50,11 @@
 - [AT-Rules](#at-rules)
   - [@font-face](#font-face)
   - [@import](#import)
+  - [@media](#media)
+    - [Mediatypes](#mediatypes)
+    - [Media Types](#media-types)
+    - [Media Features](#media-features)
+    - [Media Breakpoints](#media-breakpoints)
 
 
 ## Units
@@ -93,7 +100,7 @@ selector {
   property: value;
 }
 ``` 
-Selector can be: `html element`, class `.class-name` and id `#id-name`
+Selector can be: `html element`, class `.class-name`, id `#id-name`, `*` targets all elements
 
 ### Combinators
 
@@ -105,6 +112,23 @@ Selector can be: `html element`, class `.class-name` and id `#id-name`
 | `~` | Selects **all later siblings** of the same parent |
 
 Comma `,` groups selectors: applies the same styles to **several selectors**
+
+### Attribute Selectors
+
+```css
+selector[attr] {
+  ...
+}
+
+selector[attr1][attr2] { /* contains both attr1 amd attr2 */
+  ...
+}
+```
+`[attr~=value]` target elements where the class attribute **contains value**  
+`[attr^=value]` target elements where value **prefixed by a substring**, like `[href^="https://"]`   
+`[attr$=value]` target elements where value **ends with a substring**, like `[href^=".com"]`  
+`[href*="https"]` match values that **contain a substring anywhere**  
+
 
 
 ## Pseudo
@@ -208,6 +232,23 @@ p::first-letter { font-size: 2em; }
 
 ## Properties
 
+### Window
+
+| Property / Feature | Values | Description |
+| --- | --- | --- |
+| `scroll-behavior` | `auto` (default), `smooth` | `smooth` animates scrolls inside a scroll container or the page |
+| `overscroll-behavior` | `auto`, `contain`, `none` | Stops scroll chaining (prevents scroll from leaking to the page) |
+| `prefers-reduced-motion` | `no-preference`, `reduce` | Media feature — detects if the user asked the OS to reduce animations |
+
+```css
+html { scroll-behavior: smooth; }
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+}
+```
+
+
 ### Color & Background
 
 | Property | Values | Description |
@@ -225,9 +266,11 @@ p::first-letter { font-size: 2em; }
 
 | Property | Values | Description |
 | --- | --- | --- |
-| `width` / `height` | `px`, `%`, `vw/vh`, `auto`, `unset` | Element dimensions |
+| `width` / `height` | `px`, `%`, `vw/vh`, `auto`, `unset`, `max/min(px, px)` | Element dimensions |
 | `min-width` / `min-height` | `px`, `%` | Minimum dimensions |
 | `max-width` / `max-height` | `px`, `%` | Maximum dimensions |
+
+max/min(px, px) function returns the largest/less of a set of comma-separated values
 
 ### Box Model
 
@@ -312,17 +355,49 @@ p::first-letter { font-size: 2em; }
 | `clip` | `rect(top, right, bottom, left)`, `auto` | Clips an absolutely positioned element; deprecated — prefer clip-path. Classic clip: rect(0,0,0,0) is part of the visually-hidden pattern |
 
 
-### Position
+| `display: grid` | Values | Description |
+| --- | --- | --- |
+| `grid-template-columns` | `1fr`, `repeat(3, 1fr)`, `200px 1fr`, `auto` | Defines column tracks |
+| `grid-template-rows` | same syntax | Defines row tracks |
+| `grid-template-areas` | `"header header" "main aside"` | Named layout areas |
+| `gap` / `row-gap` / `column-gap` | `px`, `rem`, `%` | Space between tracks |
+| `grid-auto-flow` | `row` (def), `column`, `dense` | How auto-placed items fill the grid |
+| `grid-auto-columns` / `grid-auto-rows` | `1fr`, `100px` | Size of implicitly created tracks |
+| `grid-template` | `<rows> / <columns>` | Shorthand for rows + columns (+ areas) |
+| `grid` | shorthand | Sets the whole grid definition at once |
+| `justify-items` | `start`, `center`, `end`, `stretch` | Aligns items inside their cell (inline axis) |
+| `align-items` | `start`, `center`, `end`, `stretch` | Aligns items inside their cell (block axis) |
+| `place-items` | `<align-items> <justify-items>` | Shorthand for both |
+| `justify-content` | `start`, `center`, `end`, `space-between`, `space-around`, `space-evenly` | Aligns the whole grid inside the container (inline axis) |
+| `align-content` | same values | Aligns the whole grid (block axis) |
+| `place-content` | `<align-content> <justify-content>` | Shorthand for both |
+| `grid-column` | `1 / 3`, `span 2`, `auto` | Column start / end (on grid items) |
+| `grid-row` | `1 / 2`, `span 3` | Row start / end (on grid items) |
+| `grid-area` | `header` or `1 / 1 / 3 / 3` | Named area or `row-start / col-start / row-end / col-end` |
+| `justify-self` | `start`, `center`, `end`, `stretch` | Overrides `justify-items` for one item |
+| `align-self` | same values | Overrides `align-items` for one item |
+
+> `1fr` = **1 fraction** of the free space; 
+> `repeat(3, 1fr)` = three equal columns; 
+> `auto` = size of content.
+
+
+
+### Position & Float
+
 
 | Property | Values | Description |
 | --- | --- | --- |
 | `position` | `static` (default), `relative`, `absolute`, `fixed`, `sticky` | Positioning scheme |
 |  | `relative` | Offset from its normal position; stays in flow |
-|  | `absolute` | Positioned relative to nearest positioned ancestor; removed from flow |
-|  | `fixed` | Positioned relative to viewport; stays on scroll |
-|  | `sticky` | Toggles between `relative` and `fixed` based on scroll |
-| `top` / `right` / `bottom` / `left` | `px`, `%` | Offsets for positioned elements |
-| `z-index` | number | Stacking order (higher = on top) |
+|  | `absolute` | removed from flow, positioned against nearest positioned ancestor (or initial containing block) |
+|  | `fixed` | removed from flow, positioned against the viewport; stays on scroll |
+|  | `sticky` | stays in flow, then sticks after a scroll threshold |
+| `top` / `right` / `bottom` / `left` | `px`, `%`, `auto` | Offsets — only apply when `position` ≠ `static` |
+| `z-index` | `auto` (default), integer | Stacking order (higher = on top); *needs a positioned element* |
+| `float` | `none` (default), `left`, `right` | Pushes element to one side; text wraps around it |
+| `clear` | `none` (default), `left`, `right`, `both` | Prevents floats from wrapping around this element |
+
 
 
 ### Owerflow
@@ -585,3 +660,89 @@ Statements that provide instructions to the browser
 ```css
 @import url()
 ```
+
+### @media
+
+```css
+@media mediatype and (feature: value) {
+  /* CSS rules go here */
+}
+```
+
+#### Mediatypes
+
+#### Media Types
+
+| Type | Description |
+| --- | --- |
+| `all` | Suitable for all devices. Default if no media type is specified. |
+| `print` | Intended for paged material and documents viewed in print preview mode. |
+| `screen` | Intended primarily for screens. |
+
+#### Media Features
+
+| Feature | Values | Description |
+| --- | --- | --- |
+| `aspect-ratio` | `<ratio>` e.g. `16/9`; also `min-aspect-ratio`, `max-aspect-ratio` | Ratio between the viewport's width and height |
+| `orientation` | `portrait`, `landscape` | Whether the viewport is taller (`portrait`) or wider (`landscape`) |
+| `resolution` | `dpi`, `dpcm`, `dppx`; also `min-resolution`, `max-resolution` | Pixel density of the output device (dots per inch / cm / px) |
+| `hover` | `none`, `hover` | Whether the **primary** input mechanism can hover over elements |
+| `any-hover` | `none`, `hover` | Whether **any** available input mechanism can hover |
+| `pointer` | `none`, `coarse`, `fine` | Accuracy of the **primary** pointing device |
+| `any-pointer` | `none`, `coarse`, `fine` | Accuracy of **any** available pointing device |
+| `prefers-color-scheme` | `light`, `dark` | Detects whether the user requested a light or dark color theme |
+| `prefers-reduced-motion` | `no-preference`, `reduce` | Detects whether the user asked the OS to minimize animation |
+| `width` / `min-width` / `max-width` | length (`px`, `em`, …) | Viewport width |
+| `height` / `min-height` / `max-height` | length (`px`, `em`, …) | Viewport height |
+| `display-mode` | `browser`, `minimal-ui`, `standalone`, `fullscreen` | How the app is displayed (useful for PWAs) |
+
+**Media Queries and Logical Operators:** the `and` operator combines multiple media features; `not` and `only` negate or isolate a query.
+
+```css
+/* combine features */
+@media screen and (min-width: 768px) and (orientation: landscape) {
+  /* ... */
+}
+
+/* negate a media type */
+@media not print {
+  /* ... */
+}
+
+/* isolate a query (legacy browsers) */
+@media only screen and (hover: hover) {
+  /* ... */
+}
+
+/* prefers-color-scheme */
+@media (prefers-color-scheme: dark) {
+  body { background: #111; color: #eee; }
+}
+```
+
+#### Media Breakpoints
+
+`@media screen and (min-width: 768px)`
+
+A popular set of breakpoints corresponds to common device categories:
+
+- Small devices (smartphones): `up` to `640px`
+- Medium devices (tablets): `641px` to `1024px`
+- Large devices (desktops): `1025px` and `larger`
+
+More granular approach, using breakpoints like:
+
+- Extra small devices: `up` to `576px`
+- Small devices: `577px` to `768px`
+- Medium devices: `769px` to `992px`
+- Large devices: `993px` to `1200px`
+- Extra large devices: `1201px` and `larger`
+
+Some other common examples for breakpoints:
+
+- Extra small device: `under 576px`
+- Small device: `more than or equal to 576px`
+- Medium device: `more than or equal to 768px`
+- Large device: `more than or equal to 992px`
+- Extra large device: `more than or equal to 1200px`
+- Extra extra large device: `more than or equal to 1400px`
