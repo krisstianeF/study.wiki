@@ -9,6 +9,7 @@
 ```
 
 - [Units](#units)
+- [Functions](#functions)
 - [Selectors](#selectors)
   - [Combinators](#combinators)
   - [Attribute Selectors](#attribute-selectors)
@@ -31,9 +32,10 @@
   - [Alignment](#alignment)
   - [Lists](#lists)
   - [Display \& Layout](#display--layout)
+  - [Grid](#grid)
+  - [Flexbox](#flexbox)
   - [Position \& Float](#position--float)
   - [Owerflow](#owerflow)
-  - [Flexbox](#flexbox)
   - [Items](#items)
   - [Image](#image)
   - [Filter](#filter)
@@ -79,8 +81,6 @@
 > - `pc` (picas) `= 1/6th of an inch`
 > - `pt` (points) `= 1/72th of an inch`
 >
-> `calc(expression)` function
->
 > **Angle in gradients** = direction/starting point  
 > Units: `deg`, `grad`, `rad`, `turn`.
 > 
@@ -91,8 +91,18 @@
 > | `rad` | Radians | `2π rad` ≈ `6.283rad` | `1.57rad` ≈ `90deg` |
 > | `turn` | Full rotations | `1turn` | `0.25turn` = `90deg` |
 >
-> **Conversion:** `1turn = 360deg = 400grad = 2π rad`  
-> **Short rule:** use `deg` normally; use `turn` for simple fractions like `0.25turn`.
+> *Conversion:* `1turn = 360deg = 400grad = 2π rad`  
+> *Short rule:* use `deg` normally; use `turn` for simple fractions like `0.25turn`.
+>
+> **Fractional unit:** `fr`
+
+## Functions
+
+- `calc(expression)` calculating fungtion 
+- `minmax(min, max)` sets a minimum size and a maximum size for the grid track.
+- `min(val, val)` sets minimum of values
+- `max(val, val)` sets maximum of values
+
 
 ## Selectors
 
@@ -355,13 +365,16 @@ max/min(px, px) function returns the largest/less of a set of comma-separated va
 | `visibility` | `hidden` |  |
 | `clip` | `rect(top, right, bottom, left)`, `auto` | Clips an absolutely positioned element; deprecated — prefer clip-path. Classic clip: rect(0,0,0,0) is part of the visually-hidden pattern |
 
+### Grid
+
+[Grid Review](https://www.freecodecamp.org/learn/responsive-web-design-v9/review-css-grid/review-css-grid)
 
 | `display: grid` | Values | Description |
 | --- | --- | --- |
 | `grid-template-columns` | `1fr`, `repeat(3, 1fr)`, `200px 1fr`, `auto` | Defines column tracks |
 | `grid-template-rows` | same syntax | Defines row tracks |
 | `grid-template-areas` | `"header header" "main aside"` | Named layout areas |
-| `gap` / `row-gap` / `column-gap` | `px`, `rem`, `%` | Space between tracks |
+| `gap` / `row-gap` / `column-gap` | `px`, `rem`, `%` | Space between tracks (gap can define both row- & column- gap by one val or two) |
 | `grid-auto-flow` | `row` (def), `column`, `dense` | How auto-placed items fill the grid |
 | `grid-auto-columns` / `grid-auto-rows` | `1fr`, `100px` | Size of implicitly created tracks |
 | `grid-template` | `<rows> / <columns>` | Shorthand for rows + columns (+ areas) |
@@ -372,8 +385,8 @@ max/min(px, px) function returns the largest/less of a set of comma-separated va
 | `justify-content` | `start`, `center`, `end`, `space-between`, `space-around`, `space-evenly` | Aligns the whole grid inside the container (inline axis) |
 | `align-content` | same values | Aligns the whole grid (block axis) |
 | `place-content` | `<align-content> <justify-content>` | Shorthand for both |
-| `grid-column` | `1 / 3`, `span 2`, `auto` | Column start / end (on grid items) |
-| `grid-row` | `1 / 2`, `span 3` | Row start / end (on grid items) |
+| `grid-column` | `<start-line> / <end-line>`, `span 2`, `auto` | Column start / end (on grid items), `span` keyword to tell the grid item which row and column to span across |
+| `grid-row` | `<start-line> / <end-line>`, `span 3` | Row start / end (on grid items) |
 | `grid-area` | `header` or `1 / 1 / 3 / 3` | Named area or `row-start / col-start / row-end / col-end` |
 | `justify-self` | `start`, `center`, `end`, `stretch` | Overrides `justify-items` for one item |
 | `align-self` | same values | Overrides `align-items` for one item |
@@ -382,6 +395,43 @@ max/min(px, px) function returns the largest/less of a set of comma-separated va
 > `repeat(3, 1fr)` = three equal columns; 
 > `auto` = size of content.
 
+```css
+/* 3 by 3 grid container */
+selector {
+  display: grid;
+  grid-template-areas:
+    'header header header'
+    'left-sidebar main right-sidebar'
+    'footer footer footer';
+}
+ ```
+
+
+### Flexbox
+
+[Flexbox Review](https://www.freecodecamp.org/learn/responsive-web-design-v9/review-css-flexbox/review-css-flexbox)
+
+`display: flex`  
+`display: inline-flex;`
+
+| Property | Values | Description |
+| --- | --- | --- |
+| `flex-direction` | `row` (def), `column`, `row-reverse`, `column-reverse` | Main axis direction ((row = horizontal, column = vertical)) |
+| `flex-wrap` | `nowrap` (def), `wrap`, `wrap-reverse` | Allow items to wrap onto multiple lines. |
+| `flex-flow` | `<direction> <wrap>` | Shorthand for `flex-direction` + `flex-wrap` above |
+
+| Alignment | Values | Description |
+| --- | --- | --- |
+| `justify-content` | `flex-start/end`, `center`, `space-between`, `space-around`, `space-evenly` | Aligns items along the **main** axis |
+| `align-items` | `stretch` (def), `center`, `flex-start`, `flex-end`, `baseline` | Aligns items along the **cross** axis |
+| `align-content` | `stretch`, `flex-start`, `flex-end`, `center`, `space-between`, `space-around` | Aligns **wrapped lines** along the cross axis (only when there are multiple lines). |
+| `place-content` | `<align-content> <justify-content>` | Shorthand for both |
+
+| Spacing | Values | Description |
+| --- | --- | --- |
+| `gap` | `px`, `rem`, `%` | Space between flex items (rows and columns) |
+| `row-gap` | `px`, `rem`, `%` | Vertical space between rows (wrapped lines) |
+| `column-gap` | `px`, `rem`, `%` | Horizontal space between columns (items on the main axis) |
 
 
 ### Position & Float
@@ -410,32 +460,6 @@ max/min(px, px) function returns the largest/less of a set of comma-separated va
 |  | `scroll` | Always shows scrollbar (even if not needed) |
 |  | `auto` | Scrollbar only if needed |
 
-
-### Flexbox
-
-[Flexbox Review](https://www.freecodecamp.org/learn/responsive-web-design-v9/review-css-flexbox/review-css-flexbox)
-
-`display: flex`  
-`display: inline-flex;`
-
-| Property | Values | Description |
-| --- | --- | --- |
-| `flex-direction` | `row` (def), `column`, `row-reverse`, `column-reverse` | Main axis direction ((row = horizontal, column = vertical)) |
-| `flex-wrap` | `nowrap` (def), `wrap`, `wrap-reverse` | Allow items to wrap onto multiple lines. |
-| `flex-flow` | `<direction> <wrap>` | Shorthand for `flex-direction` + `flex-wrap` above |
-
-| Alignment Property | Values | Description |
-| --- | --- | --- |
-| `justify-content` | `flex-start/end`, `center`, `space-between`, `space-around`, `space-evenly` | Aligns items along the **main** axis |
-| `align-items` | `stretch` (def), `center`, `flex-start`, `flex-end`, `baseline` | Aligns items along the **cross** axis |
-| `align-content` | `stretch`, `flex-start`, `flex-end`, `center`, `space-between`, `space-around` | Aligns **wrapped lines** along the cross axis (only when there are multiple lines). |
-| `place-content` | `<align-content> <justify-content>` | Shorthand for both |
-
-| Spacing Property | Values | Description |
-| --- | --- | --- |
-| `gap` | `px`, `rem`, `%` | Space between flex items (rows and columns) |
-| `row-gap` | `px`, `rem`, `%` | Vertical space between rows (wrapped lines) |
-| `column-gap` | `px`, `rem`, `%` | Horizontal space between columns (items on the main axis) |
 
 ### Items 
 
@@ -521,8 +545,12 @@ You may combine functions
 
 ```css
 :root { /* declare global custom properties */
-  --custom-property1: value;
-  --custom-property2: --custom-property1; /* reference to other custom properties */
+  --custom-property: value;
+  --other-custom-property: --custom-property; /* reference to other custom properties */
+}
+
+.theme-name { /* to use it in html file you should define class="theme-name" */
+  --custom-property: value;
 }
 
 selector {
