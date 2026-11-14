@@ -292,7 +292,7 @@ max/min(px, px) function returns the largest/less of a set of comma-separated va
 
 ### Box Model
 
-![Box model in CSS](https://raw.githubusercontent.com/krisstianef/study/main/freeCodeCamp/web-design/assets/css-box-model.png)
+![Box model in CSS](https://raw.githubusercontent.com/krisstianef/study/main/full-stack-development/web-design/assets/css-box-model.png)
 
 | Property | Values | Description |
 | --- | --- | --- |
@@ -592,15 +592,15 @@ selector {
 
 |  |  |  |
 |--|--|--|
-| ![alt](https://raw.githubusercontent.com/krisstianef/study/main/freeCodeCamp/web-design/assets/image.png) | ![alt](https://raw.githubusercontent.com/krisstianef/study/main/freeCodeCamp/web-design/assets/image-1.png) | ![alt](https://raw.githubusercontent.com/krisstianef/study/main/freeCodeCamp/web-design/assets/image-2.png) |
+| ![alt](https://raw.githubusercontent.com/krisstianef/study/main/full-stack-development/web-design/assets/image.png) | ![alt](https://raw.githubusercontent.com/krisstianef/study/main/full-stack-development/web-design/assets/image-1.png) | ![alt](https://raw.githubusercontent.com/krisstianef/study/main/full-stack-development/web-design/assets/image-2.png) |
 
 |  |  |
 |--|--|
-| ![exaltample](https://raw.githubusercontent.com/krisstianef/study/main/freeCodeCamp/web-design/assets/image-3.png) | ![alt](https://raw.githubusercontent.com/krisstianef/study/main/freeCodeCamp/web-design/assets/image-4.png) |
+| ![exaltample](https://raw.githubusercontent.com/krisstianef/study/main/full-stack-development/web-design/assets/image-3.png) | ![alt](https://raw.githubusercontent.com/krisstianef/study/main/full-stack-development/web-design/assets/image-4.png) |
 
 | Kerning | Tracking | Leading |
 |--|--|--|
-| ![kerning](https://raw.githubusercontent.com/krisstianef/study/main/freeCodeCamp/web-design/assets/image-5.png) | ![tracking](https://raw.githubusercontent.com/krisstianef/study/main/freeCodeCamp/web-design/assets/image-7.png) | ![leading](https://raw.githubusercontent.com/krisstianef/study/main/freeCodeCamp/web-design/assets/image-6.png) |
+| ![kerning](https://raw.githubusercontent.com/krisstianef/study/main/full-stack-development/web-design/assets/image-5.png) | ![tracking](https://raw.githubusercontent.com/krisstianef/study/main/full-stack-development/web-design/assets/image-7.png) | ![leading](https://raw.githubusercontent.com/krisstianef/study/main/full-stack-development/web-design/assets/image-6.png) |
 
 
 ### System Fonts
