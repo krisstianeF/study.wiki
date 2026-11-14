@@ -40,6 +40,7 @@
   - [Transitions \& Transforms](#transitions--transforms)
   - [Interaction \& Effects](#interaction--effects)
   - [Generated Content](#generated-content)
+- [Custom Properties](#custom-properties)
 - [Typography](#typography)
   - [System Fonts](#system-fonts)
   - [Specific fonts](#specific-fonts)
@@ -52,9 +53,9 @@
   - [@import](#import)
   - [@media](#media)
     - [Mediatypes](#mediatypes)
-    - [Media Types](#media-types)
     - [Media Features](#media-features)
     - [Media Breakpoints](#media-breakpoints)
+  - [@property](#property)
 
 
 ## Units
@@ -516,6 +517,22 @@ You may combine functions
 ```
 
 
+## Custom Properties
+
+```css
+:root { /* declare global custom properties */
+  --custom-property1: value;
+  --custom-property2: --custom-property1; /* reference to other custom properties */
+}
+
+selector {
+  property: var(--custom-property)
+}
+```
+
+*The `:root` pseudo-class is commonly used to declare global custom properties, as it represents the highest-level parent in the DOM tree*  
+
+
 ## Typography
 
 `Serif` typeface — classical style with small lines at the end of characters
@@ -671,8 +688,6 @@ Statements that provide instructions to the browser
 
 #### Mediatypes
 
-#### Media Types
-
 | Type | Description |
 | --- | --- |
 | `all` | Suitable for all devices. Default if no media type is specified. |
@@ -696,42 +711,22 @@ Statements that provide instructions to the browser
 | `height` / `min-height` / `max-height` | length (`px`, `em`, …) | Viewport height |
 | `display-mode` | `browser`, `minimal-ui`, `standalone`, `fullscreen` | How the app is displayed (useful for PWAs) |
 
-**Media Queries and Logical Operators:** the `and` operator combines multiple media features; `not` and `only` negate or isolate a query.
+**Logical Operators in @media:**  
+- `and` operator combines multiple media features  
+- `not` and `only` negate a query  
+- `only` isolate a query  
 
-```css
-/* combine features */
-@media screen and (min-width: 768px) and (orientation: landscape) {
-  /* ... */
-}
-
-/* negate a media type */
-@media not print {
-  /* ... */
-}
-
-/* isolate a query (legacy browsers) */
-@media only screen and (hover: hover) {
-  /* ... */
-}
-
-/* prefers-color-scheme */
-@media (prefers-color-scheme: dark) {
-  body { background: #111; color: #eee; }
-}
-```
 
 #### Media Breakpoints
 
 `@media screen and (min-width: 768px)`
 
 A popular set of breakpoints corresponds to common device categories:
-
 - Small devices (smartphones): `up` to `640px`
 - Medium devices (tablets): `641px` to `1024px`
 - Large devices (desktops): `1025px` and `larger`
 
 More granular approach, using breakpoints like:
-
 - Extra small devices: `up` to `576px`
 - Small devices: `577px` to `768px`
 - Medium devices: `769px` to `992px`
@@ -739,10 +734,24 @@ More granular approach, using breakpoints like:
 - Extra large devices: `1201px` and `larger`
 
 Some other common examples for breakpoints:
-
 - Extra small device: `under 576px`
 - Small device: `more than or equal to 576px`
 - Medium device: `more than or equal to 768px`
 - Large device: `more than or equal to 992px`
 - Extra large device: `more than or equal to 1200px`
 - Extra extra large device: `more than or equal to 1400px`
+
+
+### @property
+
+```css
+@property --property-name {
+  syntax: '<type>';
+  inherits: true | false;
+  initial-value: <value>;
+}
+```
+
+- `<type>`: `<color>`, `<length>`, `<number>`, `<percentage>`, `angle` or more complex types
+- `inherits` specifies whether the property should inherit its value from its parent element
+- `initial-value` sets the default value of the property
