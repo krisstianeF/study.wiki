@@ -309,6 +309,7 @@ max/min(px, px) function returns the largest/less of a set of comma-separated va
 | `border-style` | `none`, `solid`, `dashed`, `dotted`, `double`, `groove`, `ridge`, `inset`, `outset` | Line style of the border |
 | `border-color` | `color` | Border color |
 | `border-radius` | `px`, `%` | **1 val**: `all` four corners <br> **2 vals**: `top-left/bottom-right`, `top-right/bottom-left` <br> **3 vals**: `top-left`, `top-right/bottom-left`, `bottom-right` <br> **4 vals**: clockwise `from top-left` |
+| `border-collapse` | `collapse` | allow cell borders to collapse into a single border |
 | `outline` | `<width> <style> <color>` | Line outside the border; does **not** affect layout (no dimensions) |
 
 ### Margins & Paddings
@@ -371,6 +372,7 @@ max/min(px, px) function returns the largest/less of a set of comma-separated va
 | `appearance` | `none`, `auto` | `none` removes default browser styling (common for form controls) |
 | `visibility` | `hidden` |  |
 | `clip` | `rect(top, right, bottom, left)`, `auto` | Clips an absolutely positioned element; deprecated — prefer clip-path. Classic clip: rect(0,0,0,0) is part of the visually-hidden pattern |
+| `clip-path` | `circle()`, `ellipse()`, `polygon()`, `inset()` | Cuts the element into a shape (e.g., circular avatars). |
 
 ### Grid
 
@@ -521,6 +523,7 @@ You may combine functions
 | --- | --- | --- |
 | `transition` | `property duration timing delay` | Animates property changes. Example: `background 0.3s ease` |
 | `transform` | `translate()`, `translateY()`, `translateY()`, `scale()`, `rotate()` | Move/scale/rotate: `translate(x, y)` `translateX/Y(-50%)` `rotate(deg)` `scale(x, y)` `skew(deg, deg)` |
+| `transform-origin` |  | used to set the point around which a CSS transformation is applied |
 
 
 ### Animation
