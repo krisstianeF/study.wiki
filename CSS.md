@@ -549,7 +549,7 @@ You may combine functions
 | --- | --- | --- |
 | `cursor` | `pointer`, `default`, `text`, `not-allowed` | Mouse cursor style. `pointer` = clickable |
 | `box-shadow` | `x y blur spread color` | Shadow around the element’s box <br> Example: `box-shadow: 0 4px 8px gray` |
-| `opacity` | `0-1` | Transparency of the element |
+| `opacity` | `0-1` `%` | Transparency of the element |
 
 
 ### Generated Content
