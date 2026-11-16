@@ -1,16 +1,22 @@
 ### Guides
-* [[Git]]
 * [[Markdown]]
+* [[Git]]
 * [[Computer]]
 * [[VS-Code]]
+---
+* [[Python]]
+* [[JavaScript]]
+---
+#### Responsive Web Design
 * [[Design]]
 * [[HTML]]
-* [[Python]]
 * [[CSS]]
+---
+#### Relational Databases
+* [[SQL]]
+* [[Bash]]
+---
 * [[React]]
 * [[TypeScript]]
-* [[Bash]]
-* [[SQL]]
-* [[JavaScript]]
 * [[Node.js]]
 
