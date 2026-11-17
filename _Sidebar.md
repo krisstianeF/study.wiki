@@ -15,6 +15,7 @@
 #### Relational Databases
 * [[SQL]]
 * [[Bash]]
+* [[Bash-Commands]]
 ---
 * [[React]]
 * [[TypeScript]]
