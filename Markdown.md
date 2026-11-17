@@ -16,6 +16,11 @@ Markdown files - файлы формата `.md`
 | `[link name](link)` | [link name](link) |
 | `![alt text](path_to_image.png)` | ![alt text](путь_к_картинке.png) |
 
+Path (in wiki) to image (in project)
+```md
+![alt](https://raw.githubusercontent.com/krisstianef/<project>/<branch>/path/to/image.png)
+```
+
 | Badges - генерируют на сайте [Shields.io](https://shields.io/). |  |
 | -- | -- |
 | `![Python Version](https://img.shields.io/badge/Python-3.12-blue)` | ![Python Version](https://img.shields.io/badge/Python-3.12-blue) |
