@@ -229,7 +229,9 @@ psql -U postgres < database.sql
 - `\d table_name` displays the schema/structure of a table
 - `\q` exits the PostgreSQL client
 
-
+```bash
+pg_dump -cC --inserts -U freecodecamp salon > salon.sql
+```
 
 #### psql flags
 
