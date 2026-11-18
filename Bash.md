@@ -15,6 +15,7 @@
 - [Bash and SQL](#bash-and-sql)
     - [psql flags](#psql-flags)
   - [Usage](#usage)
+- [Nano](#nano)
 
 
 ## Bash Scripting
@@ -262,5 +263,23 @@ PSQL="psql -X --username=your_username --dbname=your_db_name --no-align --tuples
 echo $($PSQL "TRUNCATE students, majors, courses, majors_courses")
 
 cat file.csv | while IFS="," read VARIABLE_1 VARIABLE_2
+```
+
+
+## Nano
+
+ Open (and create if not exist) the file:
+```bash
+nano filename
+```
+|  |  |
+|--|--|
+`ctrl` + `k` | clear the line you on
+`ctrl` + `x` | exit
+`ctrl` + `o` then `enter` | save file
+
+```
+^G Help   ^O Write Out    ^F Where Is   ^K Cut      ^T Execute  ^C Location     M-U Undo    M-A Set Mark    M-] To Bracket    M-B Previous
+^X Exit   ^R Read File    ^\ Replace    ^U Paste    ^J Justify  ^/ Go To Line   M-E Redo    M-6 Copy        ^B Where Was      M-F Next
 ```
 
