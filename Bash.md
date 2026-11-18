@@ -144,7 +144,7 @@ Master script pattern (sequential automation):
 |---|---|
 | `if [[ CONDITION ]] then STATEMENTS fi` | One-liner form |
 | `if [[ CONDITION ]] then STATEMENTS elif [[ CONDITION ]] then STATEMENTS else STATEMENTS fi` | Full chain |
-| `case "$x" in pat1) ;; *) ;; esac` | Pattern matching |
+| `case $VARIABLE in pat1) ;; *) ;; esac` | Pattern matching |
 
 
 ### Loops

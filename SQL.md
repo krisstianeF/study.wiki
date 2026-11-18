@@ -1,17 +1,29 @@
 Relational Databases: Organize data into related tables made of rows and columns. Each row represents a record, and each column represents an attribute of the data.
 
+SQL - Structured Query Language
+
 [SQL Review](https://www.freecodecamp.org/learn/relational-databases-v9/review-sql-and-postgresql/review-sql-and-postgresql)
 
-
-- [SQL](#sql)
+- [SQL Commands](#sql-commands)
+- [Data types](#data-types)
 - [Relationships](#relationships)
 - [JOIN Operations](#join-operations)
 - [Normal Forms](#normal-forms)
 
 
-## SQL
+## SQL Commands
 
-Structured Query Language
+| Command | Usage | Description |
+| --- | --- | --- |
+| `CREATE TABLE` | `CREATE TABLE table_name (id INT PRIMARY KEY, ...);` | Create a new table |
+| `ALTER TABLE` | `ALTER TABLE table_name ADD COLUMN c INT;` | Modify table structure |
+| `INSERT INTO` | `INSERT INTO table_name (a, b) VALUES (1, 2);` | Add new rows |
+| `UPDATE` | `UPDATE table_name SET col = 1 WHERE id = 2;` | Modify existing rows |
+| `DELETE` | `DELETE FROM table_name WHERE id = 2;` | Remove rows |
+| `DROP TABLE` | `DROP TABLE table_name;` | Delete table and its data |
+| `TRUNCATE` | `TRUNCATE TABLE table_name;` | Delete all rows (faster than DELETE) |
+| `CREATE INDEX` | `CREATE INDEX idx ON table_name (col);` | Speed up lookups on a column |
+| `CREATE VIEW` | `CREATE VIEW v AS SELECT ...;` | Save a query as a virtual table |
 
 | Command | Usage | Description |
 | --- | --- | --- |
@@ -31,38 +43,39 @@ Structured Query Language
 | `OFFSET` | `LIMIT 10 OFFSET 20;` | Skip N rows |
 | `GROUP BY` | `GROUP BY col;` | Group rows for aggregation |
 | `HAVING` | `HAVING COUNT(*) > 5;` | Filter groups (like WHERE for aggregates) |
+
+| Command | Usage | Description |
+| --- | --- | --- |
 | `JOIN` | `A JOIN B ON A.id = B.id;` | Inner join: matching rows only |
 | `LEFT JOIN` | `A LEFT JOIN B ON ...;` | All rows of A + matches from B |
 | `RIGHT JOIN` | `A RIGHT JOIN B ON ...;` | All rows of B + matches from A |
 | `FULL JOIN` | `A FULL JOIN B ON ...;` | All rows from both tables |
 | `CROSS JOIN` | `A CROSS JOIN B;` | Cartesian product |
+
+| Command | Usage | Description |
+| --- | --- | --- |
 | `UNION` | `SELECT ... UNION SELECT ...;` | Combine results (removes duplicates) |
 | `UNION ALL` | `SELECT ... UNION ALL SELECT ...;` | Combine results (keeps duplicates) |
 | `AS` | `SELECT col AS alias;` | Rename column/table (alias) |
 | `CASE` | `CASE WHEN x THEN y ELSE z END;` | Conditional logic in queries |
-| `INSERT INTO` | `INSERT INTO t (a, b) VALUES (1, 2);` | Add new rows |
-| `UPDATE` | `UPDATE t SET col = 1 WHERE id = 2;` | Modify existing rows |
-| `DELETE` | `DELETE FROM t WHERE id = 2;` | Remove rows |
-| `CREATE TABLE` | `CREATE TABLE t (id INT PRIMARY KEY, ...);` | Create a new table |
-| `ALTER TABLE` | `ALTER TABLE t ADD COLUMN c INT;` | Modify table structure |
-| `DROP TABLE` | `DROP TABLE t;` | Delete table and its data |
-| `TRUNCATE` | `TRUNCATE TABLE t;` | Delete all rows (faster than DELETE) |
-| `CREATE INDEX` | `CREATE INDEX idx ON t (col);` | Speed up lookups on a column |
-| `CREATE VIEW` | `CREATE VIEW v AS SELECT ...;` | Save a query as a virtual table |
-| `COUNT` | `SELECT COUNT(*) FROM t;` | Count rows |
-| `SUM` / `AVG` | `SELECT SUM(col), AVG(col) FROM t;` | Sum / average of numeric column |
-| `MIN` / `MAX` | `SELECT MIN(col), MAX(col) FROM t;` | Smallest / largest value |
-| `CEIL` / `ROUND` | `ROUND(<number_to_round>, <decimals_places>)` | to round numbers |
+
+
+| Command | Usage | Description |
+| --- | --- | --- |
 | `PRIMARY KEY` | `id INT PRIMARY KEY` | Unique identifier for each row |
 | `FOREIGN KEY` | `FOREIGN KEY (x) REFERENCES t(id)` | Enforce referential integrity |
 | `NOT NULL` | `col INT NOT NULL` | Column cannot contain NULL |
 | `UNIQUE` | `col INT UNIQUE` | All values must be distinct |
 | `DEFAULT` | `col INT DEFAULT 0` | Default value when none provided |
+| `COUNT` | `SELECT COUNT(*) FROM t;` | Count rows |
+| `SUM` / `AVG` | `SELECT SUM(col), AVG(col) FROM t;` | Sum / average of numeric column |
+| `MIN` / `MAX` | `SELECT MIN(col), MAX(col) FROM t;` | Smallest / largest value |
+| `CEIL` / `ROUND` | `ROUND(<number_to_round>, <decimals_places>)` | to round numbers |
 | `BEGIN` / `COMMIT` | `BEGIN; ...; COMMIT;` | Start / save a transaction |
 | `ROLLBACK` | `ROLLBACK;` | Undo the current transaction |
 
 
-Here’s a short SQL data types cheat sheet. Exact names and behavior vary by DBMS (MySQL, PostgreSQL, SQL Server, SQLite, etc.).
+## Data types
 
 | Type | Example | Description |
 | --- | --- | --- |
