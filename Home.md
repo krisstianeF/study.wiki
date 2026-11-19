@@ -1,24 +1,27 @@
-Добро пожаловать в мой репозиторий конспектов и шпаргалок по программированию.
+Welcome to my repository of programming notes and cheat sheets.
 
-Здесь собраны краткие, структурированные материалы по разным технологиям — для быстрого повторения и освежения знаний. Список тем будет постепенно пополняться.
+Here you'll find concise, structured materials on various technologies — for quick review and refreshing your knowledge. The list of topics will be gradually expanded.
 
-| Files | description |
+| Files | Description |
 | -- | -- |
-| [[Git]] | Git fundamentals |
 | [[Markdown]] | Markdown documentation |
-| [[Computer]] | Основы работы с файлами проектов |
-| [[HTML]] | Front-end |
+| [[Git]] | Git fundamentals |
+| [[Computer]] | Project file basics |
+| [[VS-Code]] | VS Code essentials |
 | [[Python]] | Python fundamentals |
+| [[JavaScript]] | JavaScript fundamentals |
+| [[Design]] | Responsive web design |
+| [[HTML]] | Front-end |
 | [[CSS]] | Front-end |
-| [[React]] | Front-end
-| [[TypeScript]] | Front-end
-| [[Bash]] | Bash fundamentals 
-| [[SQL]] | SQL fundamentals 
-| [[JavaScript]] | Back-end |
-| [[Node.js]] | Back-end
+| [[SQL]] | SQL fundamentals |
+| [[Bash]] | Bash fundamentals |
+| [[Bash-Commands]] | Bash commandы list |
+| [[React]] | Front-end |
+| [[TypeScript]] | Front-end |
+| [[Node.js]] | Back-end |
 
-*Всё написано кратко: определения - синтаксис - атрибуты/примеры.*
+*Everything is kept brief: definitions - syntax - attributes/examples.*
 
 ---
 
-*Репозиторий ведётся для личного обучения. Если заметите неточность — буду рада обратной связи через issues.*
+*This repository is maintained for personal learning.*
